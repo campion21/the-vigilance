@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>On-Chain Tracing & Attribution — The Vigilance</title>
+<style>
+:root { color-scheme: dark; --bg:#0f0f12; --fg:#e4e4e4; --accent:#7aa2f7; --muted:#565f89; --card:#1a1b26; --border:#2e314a; --ok:#73daca; --warn:#e0af68 }
+* { margin:0; box-sizing:border-box }
+body { font:1rem/1.6 system-ui; background:var(--bg); color:var(--fg); padding:2rem; max-width:960px; margin:auto }
+h1 { font-size:1.6rem; margin-bottom:.25rem }
+.sub { color:var(--muted); margin-bottom:2rem }
+.back { color:var(--accent); text-decoration:none; margin-bottom:1rem; display:inline-block }
+.section { margin-bottom:2.5rem }
+h2 { font-size:1.2rem; border-bottom:1px solid var(--border); padding-bottom:.4rem; margin-bottom:1rem }
+h3 { font-size:1rem; color:var(--accent); margin:1.2rem 0 .4rem }
+p { margin:.4rem 0 }
+.tool { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1rem; margin-bottom:.8rem }
+.tool .name { font-weight:600; display:flex; align-items:center; gap:.5rem }
+.tool .name a { color:var(--fg); text-decoration:none }
+.tool .name a:hover { color:var(--accent) }
+.tag { font-size:.75rem; padding:2px 6px; border-radius:4px; font-weight:600 }
+.tag.free { background:#2d3a2d; color:var(--ok) }
+.tag.freemium { background:#3a352d; color:var(--warn) }
+.tag.osint { background:#2d303a; color:#a9b1d6 }
+.desc { color:var(--muted); font-size:.95rem; margin:.3rem 0 }
+ul { padding-left:1.2rem; margin:.5rem 0 }
+li { margin:.25rem 0 }
+a { color:var(--accent) }
+.toc { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2rem }
+.toc a { background:var(--card); border:1px solid var(--border); padding:.3rem .7rem; border-radius:4px; text-decoration:none; font-size:.9rem }
+.toc a:hover { border-color:var(--accent) }
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back">← The Vigilance</a>
+<h1>On-Chain Tracing & Attribution</h1>
+<div class="sub">Free and freemium tools for transaction tracing, address clustering, and entity attribution across EVM, Bitcoin, and cross-chain ecosystems. Curated for investigators, auditors, and researchers.</div>
+
+<div class="toc">
+<a href="#explorers">Explorers</a>
+<a href="#evm">EVM Analysis</a>
+<a href="#btc">Bitcoin & UTXO</a>
+<a href="#osint">OSINT & Attribution</a>
+<a href="#viz">Visualization</a>
+<a href="#contracts">Contract Safety</a>
+<a href="#mempool">Mempool & Simulation</a>
+<a href="#schemas">Schemas & Reference</a>
+</div>
+
+<div class="section" id="explorers">
+<h2>Multi-Chain & Unified Explorers</h2>
+
+<div class="tool">
+<div class="name"><a href="https://blockchair.com/">Blockchair</a> <span class="tag free">FREE</span></div>
+<div class="desc">Universal blockchain search engine across 17 chains. Advanced filtering by amount, time, address tags. Bulk export of transactions and address histories. No rate limit on basic queries.</div>
+<ul>
+<li>Filter: <code>value(1000..1000000), time(2024-01-01..2024-06-01)</code></li>
+<li>Supports BTC, ETH, BNB, SOL, ADA, XRP, DOGE, and 10 others</li>
+</ul>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://3xpl.com/">3xpl</a> <span class="tag free">FREE</span></div>
+<div class="desc">Ad-free, fast universal explorer. Clean APIs, no tracking. Supports 40+ chains including rollups and L2s (Arbitrum, Optimism, Base, zkSync). Built by the Blockchair team.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://explorer.solana.com/">Solana Explorer</a> <span class="tag free">FREE</span></div>
+<div class="desc">Official Solana explorer with account inspection, program logs, and instruction decoding. Essential for tracing SPL token flows and identifying program addresses in complex transactions.</div>
+</div>
+</div>
+
+<div class="section" id="evm">
+<h2>EVM Transaction Analysis & Tracing</h2>
+
+<div class="tool">
+<div class="name"><a href="https://etherscan.io/">Etherscan</a> <span class="tag freemium">FREEMIUM</span></div>
+<div class="desc">The canonical Ethereum block explorer. Free tier includes transaction traces, contract decompilation, event logs, and verified source code lookup. API limited to 5 calls/sec without key.</div>
+<ul>
+<li>Trace viewer shows internal calls, reverts, and state changes</li>
+<li>Input decoder for verified contracts</li>
+<li>Token approvals checker (revoke.cash integration)</li>
+</ul>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://tenderly.co/">Tenderly</a> <span class="tag freemium">FREEMIUM</span></div>
+<div class="desc">Transaction simulation, debugging, and gas profiling. Free tier includes 25 simulations/day, full trace step-through, state diffs, and revert reason decoding. Invaluable for understanding failed transactions.</div>
+<ul>
+<li>Simulate transactions before signing</li>
+<li>View stack traces and memory/storage changes per opcode</li>
+<li>Gas profiler with per-function breakdown</li>
+</ul>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://phalcon.blocksec.com/">Phalcon Explorer</a> <span class="tag free">FREE</span></div>
+<div class="desc">BlockSec's transaction explorer with fund-flow graphs, balance change tables, and invocation trees. Excellent for dissecting complex DeFi interactions and exploit transactions.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://openchain.xyz/">OpenChain</a> <span class="tag free">FREE</span></div>
+<div class="desc">Transaction tracer with trace listing, event log decoding, and debug trace viewing. Alternative visual layout to Etherscan for the same underlying data.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://evm.storage/">EVM Storage</a> <span class="tag free">FREE</span></div>
+<div class="desc">Inspect contract storage slots at specific blocks. Maps variable names to storage slots for verified contracts. Useful for understanding state mutations in upgradeable proxies.</div>
+</div>
+</div>
+
+<div class="section" id="btc">
+<h2>Bitcoin, UTXO, & Privacy Chain Tracing</h2>
+
+<div class="tool">
+<div class="name"><a href="https://oxt.me/">OXT (Open Explorers Toolset)</a> <span class="tag free">FREE</span></div>
+<div class="desc">Samourai Wallet's blockchain explorer focused on privacy analysis. Address clustering, temporal analysis, and transaction graph visualization. Excellent for tracing CoinJoin and peel chains.</div>
+<ul>
+<li>Address reuse detection and linked clustering</li>
+<li>Temporal analysis: transaction timing patterns</li>
+<li>CoinJoin identification (Whirlpool, Wasabi, JoinMarket)</li>
+</ul>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://walletexplorer.com/">WalletExplorer</a> <span class="tag free">FREE</span></div>
+<div class="desc">Address clustering based on common-input ownership heuristic and change-address detection. Identifies exchange hot wallets, mining pools, and service addresses. Limited coverage but high-confidence labels.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://www.kycp.org/">Know Your Coin Privacy (KYCP)</a> <span class="tag free">FREE</span></div>
+<div class="desc">Analyzes BTC transactions for privacy leaks: address reuse, change detection precision, transaction fingerprinting. Scores each transaction on a privacy scale.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://mempool.space/">Mempool.space</a> <span class="tag free">FREE</span></div>
+<div class="desc">Self-hostable Bitcoin mempool visualizer and block explorer. Real-time fee estimation, transaction acceleration, and mining pool identification. The standard for mempool monitoring.</div>
+</div>
+</div>
+
+<div class="section" id="osint">
+<h2>OSINT, Labeling & Entity Attribution</h2>
+
+<div class="tool">
+<div class="name"><a href="https://platform.arkhamintelligence.com/">Arkham Intelligence</a> <span class="tag freemium">FREEMIUM</span></div>
+<div class="desc">Entity attribution platform with exchange labels, whale wallets, and fund flow visualization. Free tier includes basic entity pages and limited graph exploration. Strong coverage of CEX deposit addresses.</div>
+<ul>
+<li>"Visualizer" for multi-hop fund flows between labeled entities</li>
+<li>Intel Exchange: bounty marketplace for deanonymization</li>
+</ul>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://debank.com/">DeBank</a> <span class="tag free">FREE</span></div>
+<div class="desc">Portfolio tracker that builds social graphs from on-chain activity. Tracks NFTs, DeFi positions, and token balances across 60+ chains. Useful for identifying linked addresses via airdrop farming patterns.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://www.crystalblockchain.com/">Crystal Blockchain</a> <span class="tag freemium">FREEMIUM</span></div>
+<div class="desc">Risk scoring and entity attribution for compliance. Free tier offers basic address lookups with risk flags. Strong on VASP identification and sanction list screening (OFAC).</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://www.eigenphi.com/">EigenPhi</a> <span class="tag free">FREE</span></div>
+<div class="desc">MEV and arbitrage transaction analysis. Identifies sandwich attacks, frontrunning, and liquidation transactions. Useful for attributing MEV bot addresses and sandwich patterns.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://breadcrumbs.info/">Breadcrumbs</a> <span class="tag free">FREE</span></div>
+<div class="desc">Visual investigation tool for tracing flows between addresses. Free tier supports limited graph depth but excellent for building quick path traces across Bitcoin and Ethereum.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://rfr.app/">RF by 0xScope</a> <span class="tag freemium">FREEMIUM</span></div>
+<div class="desc">Address relationship explorer with clustering, token flow analysis, and entity scoring. Web3 native with strong DeFi coverage. Free tier allows basic lookups and limited depth.</div>
+</div>
+</div>
+
+<div class="section" id="viz">
+<h2>Visualization & Graph Analysis</h2>
+
+<div class="tool">
+<div class="name"><a href="https://graphsense.info/">GraphSense</a> <span class="tag free">FREE · OSS</span></div>
+<div class="desc">Open-source cryptocurrency analytics platform. Transformative graph analysis, address clustering, and pathfinding. Self-hostable. Academic-grade tool used by law enforcement and researchers.</div>
+<ul>
+<li>Built-in heuristics: co-spending, address reuse, shadow addresses</li>
+<li>Import custom tags and entity definitions</li>
+<li>Python API and Jupyter notebooks for custom analysis</li>
+</ul>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://bloxy.info/">Bloxy</a> <span class="tag freemium">FREEMIUM</span></div>
+<div class="desc">Ethereum analytics with token flow diagrams, DEX trade analysis, and smart contract metrics. Visual flow graphs show how tokens move between addresses and contracts.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://txstreet.com/">TX Street</a> <span class="tag free">FREE</span></div>
+<div class="desc">Real-time mempool visualizer. Transactions appear as people boarding buses (blocks). Memorable and useful for teaching mempool dynamics and fee market behavior.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://bubblemaps.io/">Bubblemaps</a> <span class="tag freemium">FREEMIUM</span></div>
+<div class="desc">Token holder distribution visualizer. Ownership clusters shown as bubbles; connected bubbles = linked wallets. Essential for detecting insider allocation and coordinated selling.</div>
+</div>
+</div>
+
+<div class="section" id="contracts">
+<h2>Contract Safety & Verification</h2>
+
+<div class="tool">
+<div class="name"><a href="https://sherlock.xyz/">Sherlock (Audits)</a> <span class="tag free">FREE</span></div>
+<div class="desc">Audit contest platform with public leaderboard and historical findings. Free to browse past audit reports for major protocols. Excellent for understanding common vulnerability patterns.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://tokensniffer.com/">Token Sniffer</a> <span class="tag freemium">FREEMIUM</span></div>
+<div class="desc">Automated token contract scanner: deployer history, honeypot detection, liquidity locks, ownership renouncement. Quick smell-test for new tokens.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://honeypot.is/">Honeypot.is</a> <span class="tag free">FREE</span></div>
+<div class="desc">Simulated buy/sell/transfer to detect if a token prevents selling (honeypot). Tests multiple DEX paths and catches tax-manipulation tricks.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://4byte.directory/">4Byte Directory</a> <span class="tag free">FREE</span></div>
+<div class="desc">Decodes function signatures from the first 4 bytes of EVM call data. Crowdsourced registry. Paste 0x method ID → human-readable function name.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://www.openchain.xyz/signatures">OpenChain Signatures</a> <span class="tag free">FREE</span></div>
+<div class="desc">Alternative to 4Byte with broader coverage. Also decodes event signatures (topic0 hashes). Supports partial matching for unverified signatures.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://evm.codes/">EVM Codes</a> <span class="tag free">FREE</span></div>
+<div class="desc">Interactive reference for Ethereum Virtual Machine opcodes. Shows stack input/output, gas costs, and which forks introduced each opcode. Essential for reading low-level traces.</div>
+</div>
+</div>
+
+<div class="section" id="mempool">
+<h2>Mempool, Simulation & Monitoring</h2>
+
+<div class="tool">
+<div class="name"><a href="https://forta.network/">Forta</a> <span class="tag free">FREE</span></div>
+<div class="desc">Decentralized real-time monitoring network. Subscribe to threat detection bots: flash loan attacks, oracle manipulation, large withdrawals. Free to consume alerts; paid to run bots.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://eigenphi.io/">EigenPhi MEV Monitor</a> <span class="tag free">FREE</span></div>
+<div class="desc">Track sandwich attacks, arbitrage, and liquidation transactions in real-time. Shows victim transactions and profit extraction amounts. Free API for recent MEV activity.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://revoke.cash/">Revoke.cash</a> <span class="tag free">FREE</span></div>
+<div class="desc">Check and revoke token approvals. Shows unlimited allowances given to contracts. Critical for post-incident wallet hygiene and identifying compromised approvals.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://dune.com/">Dune Analytics</a> <span class="tag freemium">FREEMIUM</span></div>
+<div class="desc">Community-built SQL dashboards on blockchain data. Free to query and fork public dashboards. Essential for aggregate analysis: DEX volumes, bridge flows, NFT wash trading detection.</div>
+</div>
+</div>
+
+<div class="section" id="schemas">
+<h2>Schemas, Standards & Reference</h2>
+
+<div class="tool">
+<div class="name"><a href="https://github.com/graphsense">GraphSense GitHub</a> <span class="tag free">FREE · OSS</span></div>
+<div class="desc">Open-source ingestion pipelines for BTC, ETH, BCH, LTC, ZEC. Raw data transforms into graph format for custom analytics. Dockerized deployment.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://github.com/slowmist/Blockchain-dark-forest-selfguard-handbook">Blockchain Dark Forest Self-Guard Handbook</a> <span class="tag free">FREE · OSS</span></div>
+<div class="desc">SlowMist's comprehensive security reference. Covers attack vectors, defense strategies, and investigation workflows for on-chain incidents.</div>
+</div>
+
+<div class="tool">
+<div class="name"><a href="https://cryptoscamdb.org/">CryptoScamDB</a> <span class="tag free">FREE · OSS</span></div>
+<div class="desc">Community-maintained database of scam addresses and phishing domains. Query by address or domain to check reported fraud. API available.</div>
+</div>
+</div>
+
+<footer style="margin-top:3rem; padding-top:1rem; border-top:1px solid var(--border); color:var(--muted); font-size:.85rem">
+  Curated for The Vigilance — last updated November 2026. Submit additions or corrections via the repository issue tracker.
+</footer>
+
+</body>
+</html>

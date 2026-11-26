@@ -1,0 +1,11 @@
+{
+  "id": "onchain-tracing",
+  "name": "On-Chain Tracing & Attribution",
+  "description": "Living catalogue of free and freemium tools for blockchain transaction tracing, address clustering, entity attribution, and smart contract safety.",
+  "authors": ["campion21"],
+  "started": "2026-11-26",
+  "tags": ["blockchain", "forensics", "OSINT", "EVM", "BTC", "DeFi", "tracing"],
+  "root": "projects/onchain-tracing/",
+  "pages": ["projects/onchain-tracing/index.html"],
+  "status": "active"
+}
