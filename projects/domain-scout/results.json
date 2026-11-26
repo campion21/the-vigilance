@@ -1,0 +1,21 @@
+{
+  "targets_clean": [
+    {"word":"pyroeis","lang":"Greek","meaning":"the fiery — ancient name of planet Mars","tlds_free":["ai","io","dev"],"prices":{"ai":"$83/$83","io":"$28/$52","dev":"$9/$13"},"us_tm":0},
+    {"word":"secutor","lang":"Latin","meaning":"the pursuer — pursuit gladiator","tlds_free":["ai","io","dev"],"prices":{"ai":"$83/$83","io":"$28/$52","dev":"$9/$13"},"us_tm":0},
+    {"word":"draconarius","lang":"Latin","meaning":"dragon-banner cavalry standard-bearer","tlds_free":["ai","io","dev"],"prices":{"ai":"$83/$83","io":"$28/$52","dev":"$9/$13"},"us_tm":0},
+    {"word":"chalkeus","lang":"Greek","meaning":"coppersmith, bronze-worker","tlds_free":["ai","io","dev"],"prices":{"ai":"$83/$83","io":"$28/$52","dev":"$9/$13"},"us_tm":0},
+    {"word":"sextans","lang":"Latin","meaning":"astronomical instrument + constellation","tlds_free":["ai","dev"],"prices":{"ai":"$83/$83","dev":"$9/$13"},"us_tm":0},
+    {"word":"ocys","lang":"Greek","meaning":"swift","tlds_free":["ai","dev"],"prices":{"ai":"$83/$83","dev":"$9/$13"},"us_tm":0},
+    {"word":"scalprum","lang":"Latin","meaning":"chisel, engraving tool","tlds_free":["ai","io"],"prices":{"ai":"$83/$83","io":"$28/$52"},"us_tm":0},
+    {"word":"spatha","lang":"Latin","meaning":"the long cavalry sword","tlds_free":["io","dev"],"prices":{"io":"$28/$52","dev":"$9/$13"},"us_tm":0},
+    {"word":"epinoia","lang":"Greek","meaning":"inventive thinking, afterthought","tlds_free":["dev"],"prices":{"dev":"$9/$13"},"us_tm":0},
+    {"word":"eutaxia","lang":"Greek","meaning":"good order, discipline","tlds_free":["dev"],"prices":{"dev":"$9/$13"},"us_tm":0},
+    {"word":"lampas","lang":"Greek","meaning":"torch, beacon","tlds_free":["ai"],"prices":{"ai":"$83/$83"},"us_tm":0},
+    {"word":"raudo","lang":"Latin","meaning":"to hasten","tlds_free":["dev"],"prices":{"dev":"$9/$13"},"us_tm":0},
+    {"word":"signifer","lang":"Latin","meaning":"legion standard-bearer","tlds_free":["dev"],"prices":{"dev":"$9/$13"},"us_tm":0},
+    {"word":"tachys","lang":"Greek","meaning":"swift","tlds_free":["dev"],"prices":{"dev":"$9/$13"},"us_tm":0},
+    {"word":"ascia","lang":"Latin","meaning":"adze, hammer","tlds_free":["io","dev"],"prices":{"io":"$28/$52","dev":"$9/$13"},"us_tm":0}
+  ],
+  "summary": "All 15 words are free on at least one .ai/.io/.dev TLD as of 2026-10-20, have zero US trademark filings, and are brandable for startups per the Anduril/Saronic/Castelion pattern.",
+  "disclaimer": "NOT legal advice. EUIPO/WIPO filings were not checked. Availability can change at any moment. Confirm via registrar before purchase."
+}

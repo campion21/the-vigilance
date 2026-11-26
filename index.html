@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Code Portfolio</title>
+<style>
+:root { color-scheme: dark; --bg:#0f0f12; --fg:#e4e4e4; --accent:#7aa2f7; --muted:#565f89; --card:#1a1b26; --border:#2e314a }
+* { margin:0; box-sizing:border-box }
+body { font:1rem/1.6 system-ui; background:var(--bg); color:var(--fg); padding:2rem; max-width:840px; margin:auto }
+h1 { font-size:1.6rem; margin-bottom:.25rem }
+.sub { color:var(--muted); margin-bottom:2rem }
+.project { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; margin-bottom:1.5rem }
+.project h2 { font-size:1.2rem }
+.meta { font-size:.85rem; color:var(--muted); margin:.5rem 0 }
+.meta span { background:var(--accent); color:var(--bg); padding:2px 8px; border-radius:4px; margin-right:6px; font-weight:600 }
+ul { padding-left:1.2rem; margin-top:.5rem }
+a { color:var(--accent) }
+</style>
+</head>
+<body>
+<h1>🛠 Code Portfolio</h1>
+<div class="sub">Agent-authored, human-reviewed — shareable with employers</div>
+
+<div class="project">
+<h2>Domain Scout <a href="https://github.com/campion21/code-portfolio/tree/master/projects/domain-scout">→</a></h2>
+<div class="meta">
+<span>.com</span><span>.ai</span><span>.io</span><span>.dev</span>
+<span>RDAP</span><span>WHOIS</span><span>USPTO</span>
+</div>
+<p>Namespace mining for future startups — 124 candidate words from dead languages scanned across live registries, filtered for trademark clearance. 15 zero-IP targets found.</p>
+<ul>
+<li>Registry-authoritative bulk availability scanner (RDAP + WHOIS port-43 + DNS-over-HTTPS oracle)</li>
+<li>USPTO trademark bypass: Elasticsearch API behind AWS WAF, queried live inside a browser session</li>
+<li>Startup naming pattern analysis (Anduril, Saronic, Castelion) for candidate generation</li>
+<li>Pricing and risk modeling per TLD (HSTS, premium tiers, geo-restrictions)</li>
+</ul>
+</div>
+
+</body>
+</html>

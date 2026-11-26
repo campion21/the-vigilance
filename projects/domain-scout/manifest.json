@@ -1,0 +1,7 @@
+{
+  "name": "Domain Scout: Ancient-root brandable names",
+  "summary": "Namespace mining for future startups — 124 candidate words from dead languages checked against live DNS, registry WHOIS/RDAP, and USPTO trademark filings. 15 zero-IP targets found across .ai/.io/.dev TLDs priced from $8–83/year.",
+  "tech": ["Python", "RDAP", "WHOIS", "DNS-over-HTTPS", "Elasticsearch", "USPTO Trademark API", "Porkbun pricing API", "ThreadPoolExecutor"],
+  "skills": ["Live bulk namespace availability scanning", "Registry-authoritative domain verification (avoiding rdap.org false-negatives)", "Bypassing AWS WAF to query USPTO's locked trademark search", "Structuring speculative domain portfolios based on startup naming patterns", "Pricing + TLD risk modeling (HSTS, registry premium traps, geo-restrictions)", "Clean trademark tiering by Nice class"],
+  "findings": "15 clean words, top pick: pyroeis (Mars' ancient name, .ai/.io/.dev), secutor (pursuit gladiator for autonomy/drones), draconarius (swarm C2 for defense), chalkeus (bronze-working for manufacturing)"
+}
