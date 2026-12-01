@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mempool.space · The Vigilance</title>
+<meta name="description" content="Read Bitcoin transaction inputs, outputs, fees, confirmation status and unconfirmed mempool activity without relying on an account balance model.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Tools</a> › <a href="index.html#cat-mempool">Mempool data</a></nav>
+<article class="tooldetail">
+  <header class="pagehead">
+    <p class="eyebrow">Mempool data</p>
+    <h1>mempool.space</h1>
+    <p class="lede">Read Bitcoin transaction inputs, outputs, fees, confirmation status and unconfirmed mempool activity without relying on an account balance model.</p>
+    <p class="actions"><a class="button" href="https://mempool.space/" rel="noopener" target="_blank">Open mempool.space ↗</a></p>
+  </header>
+  <dl class="facts">
+    <div><dt>Access model</dt><dd><span class="badge cost-open-source">Open source</span><p class="muted small">Not a price quote. Check the provider for current plans and limits.</p></dd></div>
+    <div><dt>Chains</dt><dd>Bitcoin</dd></div>
+    <div><dt>Workflow stages</dt><dd><a class="chip stage" href="../tools/index.html#stage=observe">Observe</a><a class="chip stage" href="../tools/index.html#stage=trace">Trace</a><a class="chip stage" href="../tools/index.html#stage=validate">Validate</a><a class="chip stage" href="../tools/index.html#stage=monitor">Monitor</a></dd></div>
+    <div><dt>Website</dt><dd><a href="https://mempool.space/" rel="noopener" target="_blank">mempool.space</a></dd></div>
+  </dl>
+  <div class="cols">
+    <div>
+      <section><h2>How to start</h2><ol class="steps"><li>Search a Bitcoin transaction ID or address and inspect every input prevout, output script, amount and fee.</li><li>Use the transaction status and mempool views to distinguish unconfirmed activity from confirmed blocks.</li><li>Use the REST API for UTXO and outspend lookups, or self-host the AGPL-licensed project for heavier or private workflows.</li></ol></section>
+
+      <section><h2>Limits to keep in mind</h2><p>A public mempool view is incomplete because private transactions, relay delays and provider outages create blind spots. The project does not establish entity ownership, and common-input or change assumptions still require collaborative-transaction and batching checks.</p></section>
+      <section class="verify"><h2>Verification note</h2><p>Checked the official mempool GitHub README on 2026-11-30; it describes mempool.space as an AGPL-3.0 Bitcoin mempool visualizer, explorer and API with self-hosting. The homepage and REST-docs fetch returned no readable body, so no hosted SLA, account feature or price claim is made. Evidence: <a href="https://github.com/mempool/mempool" rel="noopener" target="_blank">github.com/mempool/mempool</a></p></section>
+    </div>
+    <aside class="xref"><section><h2>Used in playbooks</h2><ul><li><a href="../playbooks/bitcoin-wallet-and-utxo-investigation.html">Bitcoin wallet and UTXO investigation</a></li><li><a href="../playbooks/design-an-alert-that-analysts-can-trust.html">Design an alert that analysts can trust</a></li></ul></section><section><h2>Helps apply these heuristics</h2><ul><li><a href="../methodology.html#common-input-ownership">Common-input ownership</a></li><li><a href="../methodology.html#change-output-detection">Change-output detection</a></li><li><a href="../methodology.html#address-reuse-and-peel-chains">Address reuse and peel chains</a></li><li><a href="../methodology.html#collaborative-transaction-exclusion">Collaborative-transaction exclusion</a></li></ul></section><section><h2>Appears in learning paths</h2><ul><li><a href="../learn.html#foundations-read-the-chain">Foundations: read the chain</a></li><li><a href="../learn.html#attribution-under-uncertainty">Attribution under uncertainty</a></li></ul></section></aside>
+  </div>
+</article>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

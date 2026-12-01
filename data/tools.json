@@ -1,0 +1,566 @@
+[
+  {
+    "name": "Etherscan",
+    "category": "explorer",
+    "url": "https://etherscan.io/",
+    "evidence_url": "https://docs.etherscan.io/",
+    "best_for": "Inspect Ethereum transactions, addresses, token transfers, verified contracts and explorer labels before escalating to deeper tracing.",
+    "chains": ["Ethereum", "BNB Smart Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche"],
+    "stages": ["observe", "trace", "analyze"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Paste a transaction hash or address into Etherscan and record status, block, counterparties, token transfers and internal transactions.",
+      "Open the contract's verified source and relevant logs or token approvals to explain what the transaction did.",
+      "For repeatable lookups, create an API key, select the chain ID and retain the raw response with the observation time."
+    ],
+    "limitations": "Explorer tags are attribution claims rather than proof of legal identity, and coverage, label quality and API entitlements vary by EVM chain. Internal-transaction and token views may still omit economic context, while API rate limits and paid endpoints constrain automation.",
+    "status_note": "Checked the Etherscan homepage and official API docs 'Welcome' and 'Rate Limits' on 2026-11-30; they document explorer search, balances, transfers, contract source, labels and API coverage across 50+ EVM chains with Free and paid tiers. No price amounts recorded."
+  },
+  {
+    "name": "mempool.space",
+    "category": "mempool",
+    "url": "https://mempool.space/",
+    "evidence_url": "https://github.com/mempool/mempool",
+    "best_for": "Read Bitcoin transaction inputs, outputs, fees, confirmation status and unconfirmed mempool activity without relying on an account balance model.",
+    "chains": ["Bitcoin"],
+    "stages": ["observe", "trace", "validate", "monitor"],
+    "cost": "open-source",
+    "how_to_use": [
+      "Search a Bitcoin transaction ID or address and inspect every input prevout, output script, amount and fee.",
+      "Use the transaction status and mempool views to distinguish unconfirmed activity from confirmed blocks.",
+      "Use the REST API for UTXO and outspend lookups, or self-host the AGPL-licensed project for heavier or private workflows."
+    ],
+    "limitations": "A public mempool view is incomplete because private transactions, relay delays and provider outages create blind spots. The project does not establish entity ownership, and common-input or change assumptions still require collaborative-transaction and batching checks.",
+    "status_note": "Checked the official mempool GitHub README on 2026-11-30; it describes mempool.space as an AGPL-3.0 Bitcoin mempool visualizer, explorer and API with self-hosting. The homepage and REST-docs fetch returned no readable body, so no hosted SLA, account feature or price claim is made."
+  },
+  {
+    "name": "Blockstream Explorer",
+    "category": "explorer",
+    "url": "https://blockstream.info/",
+    "evidence_url": "https://github.com/Blockstream/esplora",
+    "best_for": "Inspect Bitcoin and Liquid transactions at the outpoint, script and confirmation level, including confidential-transaction and peg details where visible.",
+    "chains": ["Bitcoin", "Liquid"],
+    "stages": ["observe", "trace", "validate"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Search a transaction ID, address or block height and inspect inputs, outputs, scripts and confirmation status.",
+      "For Bitcoin, follow previous outputs and spending transactions; for Liquid, inspect asset, peg-in, peg-out and confidential fields exposed by the explorer.",
+      "Use the documented Esplora REST endpoints for transaction status, address UTXOs and outspend queries."
+    ],
+    "limitations": "The explorer reports chain data, not beneficial ownership, and Liquid confidential amounts or assets may be hidden by design. Public API requests are rate-limited, and self-hosting requires a synchronized node plus substantial indexing infrastructure.",
+    "status_note": "Checked the Blockstream Esplora repository, its API.md and Blockstream's official Explorer API relaunch blog on 2026-11-30; they document Bitcoin/Liquid exploration, UTXO and outspend endpoints, MIT self-hosting and a managed API with free and paid usage. No price amounts recorded."
+  },
+  {
+    "name": "Solscan",
+    "category": "explorer",
+    "url": "https://solscan.io/",
+    "evidence_url": "https://docs.solscan.io/",
+    "best_for": "Decode Solana accounts, transactions, token activity and program interactions in a browser and retain labeled evidence for follow-up.",
+    "chains": ["Solana"],
+    "stages": ["observe", "trace", "analyze", "monitor"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Search a Solana signature, account, token or program and review decoded actions rather than raw instruction bytes alone.",
+      "Inspect token balances, authorities, holders, funding relationships and relevant program logs.",
+      "Use watchlists and notifications for ongoing monitoring, or the Pro API for scripted account and transaction lookups."
+    ],
+    "limitations": "Solscan labels and decoded categories are vendor-produced interpretations, not proof of identity. API history differs by endpoint, the Pro API does not cover testnet, and token symbols or metadata can be spoofed.",
+    "status_note": "Checked the Solscan homepage, documentation introduction, Pro API FAQ and API Lite plan on 2026-11-30; they document Solana exploration, decoded actions, labels, watchlists, a standard Free API tier and paid plans. The FAQ states testnet is unsupported and some history is limited; no price amounts recorded."
+  },
+  {
+    "name": "Phalcon Explorer",
+    "category": "tx-debugger",
+    "url": "https://blocksec.com/phalcon/blockchain-explorer",
+    "evidence_url": "https://docs.blocksec.com/phalcon/phalcon-explorer",
+    "best_for": "Reconstruct a complex EVM or Solana transaction through invocation flow, fund flow, balance changes, state changes and debugging.",
+    "chains": ["Ethereum", "Solana", "BNB Smart Chain", "Arbitrum", "Base", "Polygon", "Avalanche", "Optimism"],
+    "stages": ["observe", "trace", "validate", "analyze"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Paste a transaction hash and review basic status, invocation flow, fund flow and per-address balance changes.",
+      "Open the debugger at a suspicious call to inspect parameters, return values and verified source line by line.",
+      "Use simulation for a stated block context and share the line-specific URL when documenting a finding."
+    ],
+    "limitations": "Execution detail explains what a transaction did, not who ultimately controlled each address. Unverified source can leave gaps, simulations depend on the selected state and inputs, and feature availability or usage limits can vary by chain and plan.",
+    "status_note": "Checked the BlockSec Phalcon Explorer homepage and official overview, quick-start and debugger docs on 2026-11-30; they document invocation flow, fund flow, balance/state changes, simulation, debugging and the listed chains. The homepage advertises free use and account docs mention subscriptions, but the pricing URL returned 404, so limits and prices were not checked."
+  },
+  {
+    "name": "Tenderly",
+    "category": "tx-debugger",
+    "url": "https://tenderly.co/",
+    "evidence_url": "https://docs.tenderly.co/what-you-get",
+    "best_for": "Debug EVM transaction execution, inspect decoded state and asset changes, and test a hypothesis with simulation.",
+    "chains": ["Ethereum", "BNB Smart Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche"],
+    "stages": ["observe", "trace", "validate", "analyze"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Paste a transaction hash into the public Explorer and open Debugger.",
+      "Step through the execution trace, verified source, stack and call information to locate a revert or unexpected state change.",
+      "Use the free-account Simulator to alter inputs or state and compare the predicted result with the observed transaction."
+    ],
+    "limitations": "Tenderly's documented debugging coverage is EVM-focused, and decoded output still depends on source availability and provider interpretation. Simulations are conditional on the chosen block state and overrides, while team workspaces, alerts and production infrastructure belong to the paid platform.",
+    "status_note": "Checked Tenderly Docs home, 'What you get' and the Debugger quickstart on 2026-11-30; they document 100+ EVM networks, a public free Explorer/Debugger, a free-account simulator and the full paid platform. The homepage returned 429; no price amounts recorded."
+  },
+  {
+    "name": "Breadcrumbs",
+    "category": "graph-tracing",
+    "url": "https://www.breadcrumbs.app/",
+    "evidence_url": "https://landing.breadcrumbs.app/",
+    "best_for": "Build and share a visual fund-flow graph with address labels, automated path discovery and case-oriented reports.",
+    "chains": ["Ethereum", "Bitcoin", "Polygon", "Tron"],
+    "stages": ["trace", "attribute", "analyze", "monitor"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Create a free account and search an address or transaction to seed the graph.",
+      "Expand selected hops or run AutoTrace, then inspect labels, path direction and transaction-level evidence.",
+      "Save a report, add notes and export or share the graph while recording label provenance separately."
+    ],
+    "limitations": "Graph paths and vendor labels are investigative leads, not proof of common ownership or criminal intent. Free quotas, credits and plan features limit breadth, and the displayed chain list is representative rather than exhaustive.",
+    "status_note": "Checked landing.breadcrumbs.app and official docs search results on 2026-11-30; the landing page documents 21 supported chains, attribution data, AutoTrace, reports and free signup. The main app, docs and pricing pages rendered loading shells or dynamic content, so plan limits and prices were not checked."
+  },
+  {
+    "name": "MetaSleuth",
+    "category": "graph-tracing",
+    "url": "https://metasleuth.io/",
+    "evidence_url": "https://docs.metasleuth.io/",
+    "best_for": "Follow address-level and cross-chain fund flows with automatic interaction highlighting, labels, notes and monitoring rules.",
+    "chains": ["Bitcoin", "Ethereum", "BNB Smart Chain", "Tron", "Solana", "Polygon", "Arbitrum", "Optimism", "Avalanche", "Base", "Linea", "Mantle"],
+    "stages": ["trace", "attribute", "analyze", "monitor"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Search an address or transaction and review the automatically prioritized interactions.",
+      "Use InterChain Tracker or advanced analysis to follow supported bridge paths and inspect the underlying transactions.",
+      "Add private notes or labels, save the chart and create an address monitor for subsequent movement."
+    ],
+    "limitations": "MetaSleuth's labels and risk scores are proprietary inferences and should be corroborated. Cross-chain matching is limited to supported routes, free investigations and saved charts are quota-limited, and API access is a separate paid add-on.",
+    "status_note": "Checked the MetaSleuth homepage, official plans page and documentation introduction on 2026-11-30; they document the listed chains, cross-chain analysis, labels, monitoring, a Free plan and paid tiers/API add-ons. No price amounts recorded."
+  },
+  {
+    "name": "Arkham Intelligence",
+    "category": "entity-intel",
+    "url": "https://arkm.com/",
+    "evidence_url": "https://arkm.com/api/docs",
+    "best_for": "Explore entity-linked addresses, portfolios, transfers and alerts while distinguishing verified labels from lower-confidence predictions.",
+    "chains": ["Ethereum", "Bitcoin", "Solana", "Tron", "BNB Chain", "Base", "Arbitrum", "Optimism"],
+    "stages": ["observe", "trace", "attribute", "monitor", "analyze"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Search an address, transaction or entity and inspect the label type, confidence treatment and linked addresses.",
+      "Review portfolio, transfers and counterparties, then follow a bridge or transaction to test the proposed entity relationship.",
+      "Create an alert for a watched entity or use the API for batch lookups and update feeds."
+    ],
+    "limitations": "Arkham explicitly treats attribution as probabilistic: prediction labels are lower-confidence than verified labels, and entity membership can change. A label does not identify a customer or prove legal control, and API access, alert limits and advanced tools depend on the plan.",
+    "status_note": "Checked the Arkham API Guide v1.1.0 and llms.txt on 2026-11-30; they document entity labels, confidence-scored predictions, transfers, alerts, free trials and paid API plans. Homepage and info pages returned 403, so the free web tier was not directly re-verified; official search snippets described it. No price amounts recorded."
+  },
+  {
+    "name": "GraphSense",
+    "category": "commercial-forensics",
+    "url": "https://graphsense.org/",
+    "evidence_url": "https://github.com/graphsense/graphsense-lib",
+    "best_for": "Run transparent, self-hosted cryptoasset graph investigations with path search, tag provenance and programmable analytics across supported ledgers.",
+    "chains": ["Bitcoin", "Bitcoin Cash", "Litecoin", "Zcash", "Ethereum", "Tron"],
+    "stages": ["observe", "trace", "attribute", "analyze"],
+    "cost": "open-source",
+    "how_to_use": [
+      "Choose the MIT-licensed self-hosted stack or request the Iknaio hosted service.",
+      "Ingest a supported ledger with graphsense-lib and transform it into the GraphSense graph schema.",
+      "Search addresses or tags, traverse transactions, find paths and inspect public or private TagPacks with their provenance."
+    ],
+    "limitations": "Self-hosting requires substantial Cassandra, Spark and chain-data operations, and adapters currently cover six ledgers rather than the whole market. Tags remain attribution claims, and the commercial hosted service is separate from the open-source software.",
+    "status_note": "Checked graphsense.org, marked last updated 2026-10-27, and the current graphsense-lib repository on 2026-11-30; they document the MIT stack, six ledger adapters, TagPacks, path search and Iknaio hosting. Older transformation and Spark repositories are archived and were not used as current evidence."
+  },
+  {
+    "name": "Forta",
+    "category": "threat-detection",
+    "url": "https://www.forta.network/",
+    "evidence_url": "https://docs.forta.network/en/latest/getting-started/",
+    "best_for": "Consume or build real-time detection-bot alerts for exploits, scams, anomalies and protocol-specific on-chain conditions.",
+    "chains": ["Ethereum", "Polygon", "BNB Chain", "Base"],
+    "stages": ["monitor", "validate", "analyze"],
+    "cost": "paid",
+    "how_to_use": [
+      "Choose a detection bot or premium feed and subscribe to its notifications or GraphQL alert stream.",
+      "Inspect each alert's bot, severity, metadata, chain and source transaction before treating it as an incident.",
+      "For custom logic, build and test a bot with the MIT-licensed Forta SDK before publishing it to the network."
+    ],
+    "limitations": "Detection bots vary in precision, scope and maintenance, so an alert is a lead rather than a confirmed exploit. GraphQL access requires a paid plan, bot publication has staking requirements, and the documented chain examples are not a complete live network list.",
+    "status_note": "Checked Forta 'Getting started', 'API Access' and the forta-bot-sdk repository on 2026-11-30; docs describe real-time bots, EVM scan nodes, premium/general subscriptions and paid GraphQL access, while the SDK is MIT-licensed. The linked network page returned 404, so chains are limited to documented examples."
+  },
+  {
+    "name": "Dune",
+    "category": "sql-warehouse",
+    "url": "https://dune.com/",
+    "evidence_url": "https://docs.dune.com/",
+    "best_for": "Query decoded blockchain tables with SQL, build reproducible dashboards and schedule monitoring against historical on-chain activity.",
+    "chains": ["Ethereum", "Solana", "Bitcoin", "BNB Smart Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche", "Tron"],
+    "stages": ["analyze", "monitor"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Find the relevant raw, decoded or curated tables in the Data Catalog and inspect their freshness and definitions.",
+      "Write and test DuneSQL against a narrow block or time range before expanding the query.",
+      "Save the query, build a dashboard and schedule an alert while retaining table versions and raw transaction identifiers."
+    ],
+    "limitations": "Raw, curated and community tables differ in decoding quality, freshness and methodology, so a result is only as sound as the selected tables. Query credits and plan limits affect scale, and aggregated SQL output does not by itself establish attribution.",
+    "status_note": "Checked the Dune homepage, Docs home and Products Overview on 2026-11-30; they document DuneSQL, 100+ chains, raw/decoded/curated data, dashboards, schedules, alerts and a plan comparison including Free, Analyst, Plus and Enterprise. The pricing page rendered only navigation; no price amounts recorded."
+  },
+  {
+    "name": "Allium",
+    "category": "sql-warehouse",
+    "url": "https://www.allium.so/",
+    "evidence_url": "https://docs.allium.so/",
+    "best_for": "Run institutional SQL analytics or deliver historical and real-time blockchain data into an existing warehouse or application.",
+    "chains": ["Ethereum", "Solana", "Bitcoin", "BNB Smart Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche", "Tron"],
+    "stages": ["analyze", "monitor"],
+    "cost": "paid",
+    "how_to_use": [
+      "Choose Explorer for ad-hoc SQL, Datashares for warehouse delivery, Realtime APIs for applications or Beam for filtered streams.",
+      "Select the chain and schema, then test a query or API request against a bounded time range.",
+      "Export or schedule the result and monitor freshness, usage and invoice estimates in the Allium app."
+    ],
+    "limitations": "Allium is positioned as an enterprise subscription platform, and cost, entitlements and support depend on the contracted product. Explorer, Datashares, Realtime APIs and Beam have different freshness and chain coverage, while schemas and deprecated tables require migration work.",
+    "status_note": "Checked the Allium homepage, documentation introduction, Product Comparison and Usage and billing pages on 2026-11-30; they document Explorer, Datashares, Realtime APIs and Beam, 150+ historical chains, real-time products and invoiced subscription usage. No public price amounts recorded."
+  },
+  {
+    "name": "Bitquery",
+    "category": "api",
+    "url": "https://bitquery.io/",
+    "evidence_url": "https://docs.bitquery.io/docs/blockchain/supported-chains/",
+    "best_for": "Query decoded multi-chain transfers, trades, balances and contract data through GraphQL and stream selected data in real time.",
+    "chains": ["Ethereum", "Solana", "Bitcoin", "BNB Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Tron", "Avalanche", "Cardano", "XRP Ledger"],
+    "stages": ["observe", "trace", "analyze", "monitor"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Create an API key and select a chain and dataset supported by the intended interface.",
+      "Write and test a GraphQL query for transfers, trades, balances or contract events.",
+      "Convert a validated query into a WebSocket subscription, or use the documented Kafka, gRPC or cloud export path for production delivery."
+    ],
+    "limitations": "Chain coverage, history, latency and schemas differ across V1, V2, WebSocket, Kafka, gRPC and cloud products. Self-service history can require add-ons, rate and point limits apply, and decoded labels or money-flow output still need independent attribution checks.",
+    "status_note": "Checked the Bitquery homepage and official supported-chains documentation on 2026-11-30; they document 28 chains, GraphQL, WebSocket, Kafka, Solana gRPC, MCP and cloud exports, plus free starting access and paid trials/plans. Coverage varies by product; no price amounts recorded."
+  },
+  {
+    "name": "Alchemy",
+    "category": "webhook-stream-infra",
+    "url": "https://www.alchemy.com/",
+    "evidence_url": "https://www.alchemy.com/docs",
+    "best_for": "Build address and transaction monitors using multi-chain RPC, indexed data APIs and push webhooks.",
+    "chains": ["Ethereum", "Solana", "BNB Smart Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche", "Starknet", "zkSync Era"],
+    "stages": ["observe", "monitor", "analyze"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Create an app and API key, then select the chain and required Node or Data API.",
+      "Use JSON-RPC or the Transfers, Portfolio, Token or Prices API to establish the observed event.",
+      "Configure a webhook for address activity, test delivery and retries, and reconcile events after reorganizations."
+    ],
+    "limitations": "API features and archive/trace capabilities vary by chain and plan, and compute-unit limits can make broad scans expensive. Webhooks require duplicate, reorg and missed-event handling, and Alchemy supplies data infrastructure rather than entity attribution.",
+    "status_note": "Checked the Alchemy homepage, documentation and pricing page on 2026-11-30; they document 100+ chains, JSON-RPC, Data APIs, webhooks and Free, Pay-as-you-go and Enterprise plans. No price amounts recorded."
+  },
+  {
+    "name": "QuickNode",
+    "category": "node-rpc",
+    "url": "https://www.quicknode.com/",
+    "evidence_url": "https://www.quicknode.com/docs",
+    "best_for": "Read raw chain state over managed RPC and add filtered streams or webhooks without operating nodes.",
+    "chains": ["Ethereum", "Solana", "BNB Smart Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche", "Starknet", "zkSync Era"],
+    "stages": ["observe", "validate", "analyze", "monitor"],
+    "cost": "paid",
+    "how_to_use": [
+      "Create an endpoint for the target chain and make a bounded JSON-RPC, REST or WebSocket request.",
+      "Use Streams or Webhooks to filter blocks, transactions and logs into your own collector.",
+      "Track usage and test retry, finality and reorganization behavior before relying on the feed."
+    ],
+    "limitations": "QuickNode's free access is a time-limited trial rather than an ongoing free tier, and trace/debug, retention and reorg features vary by plan. RPC responses are raw evidence, not attribution, and provider outages or method support can affect completeness.",
+    "status_note": "Checked the QuickNode homepage, documentation and pricing page on 2026-11-30; they document 75+ chains, RPC, Streams, Webhooks, a one-month free trial and subsequent paid plans. No price amounts recorded."
+  },
+  {
+    "name": "Moralis",
+    "category": "api",
+    "url": "https://moralis.com/",
+    "evidence_url": "https://docs.moralis.com/",
+    "best_for": "Fetch decoded wallet, token and blockchain data through a unified API and push monitored events through Streams.",
+    "chains": ["Ethereum", "Solana", "Bitcoin", "BNB Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche", "Tron"],
+    "stages": ["observe", "monitor", "analyze"],
+    "cost": "paid",
+    "how_to_use": [
+      "Create an account and API key, then choose the Data API endpoint for the required chain and wallet or token.",
+      "Inspect decoded transfers, balances, prices or contract activity and retain raw chain identifiers.",
+      "Configure Streams for watched addresses or contracts, or use Data Feeds when a managed database pipeline is required."
+    ],
+    "limitations": "Current pricing documentation emphasizes paid plans with requested free trials, not a permanent free tier. Compute, throughput, backfill and data-volume limits apply, chain coverage differs by product, and enriched metadata should not be treated as primary attribution evidence.",
+    "status_note": "Checked the Moralis homepage, documentation and pricing page on 2026-11-30; they document 40+ chains, Data API, Streams, Data Feeds, paid plans and team-arranged free trials. No ongoing free tier is asserted and no price amounts recorded."
+  },
+  {
+    "name": "GoldRush",
+    "category": "api",
+    "url": "https://goldrush.dev/",
+    "evidence_url": "https://goldrush.dev/docs/unified-api/",
+    "aliases": ["Covalent", "Covalent GoldRush", "GoldRush API"],
+    "best_for": "Retrieve normalized multi-chain balances, transactions, logs, traces and token metadata through Covalent's current GoldRush API.",
+    "chains": ["Ethereum", "Bitcoin", "Solana", "BNB Smart Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche", "Tron"],
+    "stages": ["observe", "trace", "analyze"],
+    "cost": "paid",
+    "how_to_use": [
+      "Register for a trial or paid plan and generate a GoldRush API key.",
+      "Call a Foundational API endpoint for balances, address activity, logs, traces or Bitcoin data.",
+      "Use the SDK and supported-chain status page to validate coverage and credits before automating the query."
+    ],
+    "limitations": "The current free offer is a trial rather than an ongoing free tier, and API credits, historical access and chain features vary. Some networks are archived and stop receiving new blocks, while normalized data remains a provider interpretation rather than attribution proof.",
+    "status_note": "Checked GoldRush pricing, Foundational API overview, supported chains and the Covalent GitHub profile on 2026-11-30; they document 100+ chains, decoded REST data and a 14-day trial. Older Covalent docs URLs redirected to GoldRush, so the current product name is used; no price amounts recorded."
+  },
+  {
+    "name": "Goldsky",
+    "category": "webhook-stream-infra",
+    "url": "https://goldsky.com/",
+    "evidence_url": "https://docs.goldsky.com/",
+    "best_for": "Stream filtered blockchain data into a database or warehouse, deploy subgraphs and trigger webhooks without running indexers.",
+    "chains": ["Ethereum", "Solana", "Bitcoin", "BNB Smart Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche", "Tron"],
+    "stages": ["monitor", "analyze"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Sign up and choose Turbo Pipelines for streaming, Subgraphs for GraphQL, Feeds for ready-made data or Edge RPC for node access.",
+      "Configure the chain, filters or transforms and a destination such as Postgres, Kafka, S3 or a webhook.",
+      "Deploy, inspect logs and backfill a bounded range, then test duplicate and reorganization handling."
+    ],
+    "limitations": "Starter credit is one-time and Scale usage is metered, so cost grows with data volume and compute. Transform correctness, finality and reorg behavior remain the user's responsibility, and Goldsky is infrastructure rather than an attribution provider.",
+    "status_note": "Checked the Goldsky homepage, documentation and pricing page on 2026-11-30; they document Turbo, Subgraphs, Edge RPC, Feeds, 150+ chains, a one-time starter credit and metered Scale allowances. No price amounts recorded."
+  },
+  {
+    "name": "Ponder",
+    "category": "indexer-framework",
+    "url": "https://ponder.sh/",
+    "evidence_url": "https://github.com/ponder-sh/ponder",
+    "best_for": "Build a custom TypeScript EVM indexer that writes application-specific tables to Postgres and exposes GraphQL or SQL.",
+    "chains": ["Ethereum", "EVM-compatible networks"],
+    "stages": ["analyze", "monitor"],
+    "cost": "open-source",
+    "how_to_use": [
+      "Create a Ponder app and configure the target EVM chains, RPC URLs, contracts and start blocks.",
+      "Define the Postgres schema and indexing functions for the events or accounts you need.",
+      "Run the local development server, validate the generated GraphQL or SQL output, then self-host the indexer."
+    ],
+    "limitations": "Ponder is a framework, not a hosted dataset or attribution service, so you operate RPC access, Postgres and deployment. It is EVM-focused, and historical backfill, duplicate events and reorganizations must be handled correctly in the application.",
+    "status_note": "Checked ponder.sh and the official Ponder GitHub repository on 2026-11-30; the README documents an MIT-licensed TypeScript EVM indexer with Postgres, GraphQL, SQL and self-hosting. The older /docs/getting-started path returned 404; the current linked path is /docs/get-started."
+  },
+  {
+    "name": "SQD",
+    "category": "indexer-framework",
+    "url": "https://sqd.dev/",
+    "evidence_url": "https://docs.sqd.dev/en/",
+    "aliases": ["Subsquid"],
+    "best_for": "Query multi-chain block data over HTTP and build TypeScript indexers with the Squid or Pipes SDKs.",
+    "chains": ["Ethereum", "Solana", "Bitcoin", "BNB Chain", "Polygon", "Arbitrum", "Optimism", "Base"],
+    "stages": ["analyze", "monitor"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Use the public Portal endpoint for development or a dedicated portal for production access.",
+      "POST a bounded dataset query to the stream endpoint and inspect blocks, transactions, logs or chain-specific records.",
+      "Build an indexer with the Squid or Pipes SDK, persist decoded data and deploy it to SQD Cloud or your own infrastructure."
+    ],
+    "limitations": "The public endpoint is intended for development and shared capacity, while production limits and SLAs depend on the portal plan. Dataset fields and finality differ by chain, and SQD supplies raw data tooling rather than entity labels.",
+    "status_note": "Checked sqd.dev, docs.sqd.dev and the sqd-portal repository on 2026-11-30; the official site identifies SQD as formerly Subsquid and documents 110+ networks, a free public development endpoint, TypeScript SDKs, Cloud and an AGPL-licensed Portal. No price amounts recorded."
+  },
+  {
+    "name": "OpenZeppelin Monitor",
+    "category": "entity-alerts",
+    "url": "https://docs.openzeppelin.com/monitor/1.3.x/",
+    "evidence_url": "https://github.com/OpenZeppelin/openzeppelin-monitor",
+    "best_for": "Self-host configurable monitors for contract events, transactions, state conditions and notification channels.",
+    "chains": ["Ethereum", "Stellar", "Solana", "Midnight (partial)"],
+    "stages": ["monitor", "validate"],
+    "cost": "open-source",
+    "how_to_use": [
+      "Build or deploy the Monitor and configure the target network, RPC URLs and confirmation policy.",
+      "Define watched addresses, event or function conditions, thresholds and a notification trigger.",
+      "Run a historical test, enable missed-block recovery and monitor checkpoints, metrics and delivery failures."
+    ],
+    "limitations": "The open-source Monitor is self-operated and depends on reliable RPC endpoints and secure secret handling. Solana function filtering is not supported, Midnight support is partial, custom scripts must be trusted, and hosted Defender is no longer a current service.",
+    "status_note": "Checked OpenZeppelin Monitor 1.3.x docs, the Open Source Stack page and the GitHub repository on 2026-11-30; they document real-time configurable monitoring, EVM/Stellar/Solana support, partial Midnight support and AGPL-3.0 licensing. OpenZeppelin's sunset FAQ confirms hosted Defender retired on 2026-07-01, so Defender is not listed."
+  },
+  {
+    "name": "DefiLlama",
+    "category": "market-data",
+    "url": "https://defillama.com/",
+    "evidence_url": "https://defillama.com/docs/api",
+    "best_for": "Add protocol TVL, volume, fees, yields, stablecoin supply, unlocks and market context to an on-chain observation.",
+    "chains": ["Ethereum", "Solana", "BNB Chain", "Polygon", "Arbitrum", "Optimism", "Base", "Avalanche", "Tron", "Bitcoin"],
+    "stages": ["analyze", "monitor"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Open the relevant protocol, chain, stablecoin, yield or unlocks dashboard and record the metric definition and timestamp.",
+      "Compare the aggregate with the specific transaction or address set under investigation.",
+      "Use a documented free API endpoint for repeatable lookups and verify material events against primary on-chain or project sources."
+    ],
+    "limitations": "TVL, yield and volume aggregates depend on provider methodologies, price sources and protocol categorization, so they are context rather than attribution evidence. Some API endpoints are deprecated or require a paid key, and scheduled unlocks do not prove tokens were claimed or sold.",
+    "status_note": "Checked the DefiLlama homepage, subscription page and free API documentation on 2026-11-30; they document protocol and chain metrics, unlocks, free dashboards/public endpoints and paid Pro, API and Enterprise plans. No price amounts recorded."
+  },
+  {
+    "name": "SEAL 911",
+    "category": "incident-response",
+    "url": "https://securityalliance.org/our-work/seal-911",
+    "evidence_url": "https://github.com/security-alliance/seal-911",
+    "best_for": "Reach vetted volunteer security responders quickly during an active or imminent crypto security incident.",
+    "chains": ["Cross-chain"],
+    "stages": ["trace", "validate"],
+    "cost": "free",
+    "how_to_use": [
+      "Use the official SEAL 911 Telegram bot linked from the Security Alliance page or repository.",
+      "Provide the affected protocol and chains, transaction hashes, observed balances, timeline and a safe contact channel.",
+      "Preserve evidence, follow responder instructions and verify any unsolicited contact through the bot using the documented keyword procedure."
+    ],
+    "limitations": "SEAL 911 is volunteer-run and handles tickets according to available capacity; it does not guarantee a response time, recovery or prolonged forensic work. It is chain-agnostic rather than a chain-specific data product, and members' professional services are separate.",
+    "status_note": "Checked the security-alliance/seal-911 GitHub README on 2026-11-30; it documents the emergency Telegram contact, volunteer operation, no paid services and a contact-verification procedure. The official SEAL web page returned only a loading shell, so no response-time guarantee is inferred."
+  },
+  {
+    "name": "Wormholescan",
+    "category": "bridge-crosschain",
+    "url": "https://wormholescan.io/",
+    "evidence_url": "https://wormhole.com/docs/products/messaging/guides/wormholescan-api/",
+    "best_for": "Match Wormhole bridge source and destination events using VAA identifiers, chain IDs, transaction hashes and operation status.",
+    "chains": ["Ethereum", "Solana", "BNB Chain", "Polygon", "Arbitrum", "Optimism"],
+    "stages": ["observe", "trace", "validate"],
+    "cost": "free",
+    "how_to_use": [
+      "Search the source transaction or VAA and record emitter chain, emitter address and sequence.",
+      "Match the destination chain, transaction hash, recipient and operation status instead of relying on timing alone.",
+      "Follow the destination recipient onward and use the public API for repeated operation or VAA lookups."
+    ],
+    "limitations": "Wormholescan covers Wormhole-powered activity, not every bridge or chain. A completed operation is not the same as finality on every underlying chain, destination data can lag, and shared bridge contracts or relayers do not identify a common owner.",
+    "status_note": "Checked Wormhole's official 'Query NTT Data and Transfers with Wormholescan' guide, updated 2026-10-28, and the public API swagger on 2026-11-30; they document cross-chain operations, VAA details, source/target transactions and status. The API is public with some rate-limited endpoints; no price amounts recorded."
+  },
+  {
+    "name": "4byte.directory",
+    "category": "decoder-utility",
+    "url": "https://www.4byte.directory/",
+    "evidence_url": "https://www.4byte.directory/",
+    "best_for": "Look up candidate human-readable EVM function or event signatures for a four-byte selector or event topic.",
+    "chains": ["Ethereum", "EVM-compatible networks"],
+    "stages": ["observe", "validate", "analyze"],
+    "cost": "free",
+    "how_to_use": [
+      "Paste the four-byte function selector or 32-byte event topic into the directory.",
+      "Compare candidate signatures against the contract ABI, verified source and decoded inputs.",
+      "Use the API at modest volume or mirror the data locally if the workflow requires heavy lookups."
+    ],
+    "limitations": "A selector or topic can map to multiple signatures, and submissions are not guaranteed to be the signature used by a particular contract. The directory is a decoding aid rather than ABI proof, and its API fair-use restriction prohibits disruptive load.",
+    "status_note": "Checked the 4byte.directory homepage and the official gobitfly registry repository on 2026-11-30; the homepage states the data and API are free with fair-use limits, and the repository documents selector-to-signature mapping. The repository describes its smart-contract component as a work in progress, so it is not claimed live."
+  },
+  {
+    "name": "OFAC Sanctions List Service",
+    "category": "sanctions-screening",
+    "url": "https://ofac.treasury.gov/sanctions-list-service",
+    "evidence_url": "https://ofac.treasury.gov/sanctions-list-service",
+    "best_for": "Check authoritative SDN and consolidated non-SDN data and document whether an address or name appears on an OFAC list.",
+    "chains": ["Cross-chain"],
+    "stages": ["validate", "monitor"],
+    "cost": "free",
+    "how_to_use": [
+      "Download the current SDN or consolidated non-SDN dataset, or create a customized dataset for relevant programs.",
+      "Search the exact address, name and aliases, then inspect the underlying record and recent-action notice.",
+      "Record the list version and date, analyze possible false hits and retain the evidence with the screening decision."
+    ],
+    "limitations": "The service publishes official lists but is not a wallet-risk score or a complete global sanctions database. Name matching can produce false positives, address formats and ownership rules require care, and listing status can change without a predetermined schedule.",
+    "status_note": "Checked OFAC's Sanctions List Service and SDN FAQ on 2026-11-30; they document current SDN/non-SDN downloads, customized datasets, fuzzy name search and frequent updates. The catalogue treats this as a cross-chain official list source, not a chain-specific screening algorithm."
+  },
+  {
+    "name": "Chainabuse",
+    "category": "scam-reporting",
+    "url": "https://www.chainabuse.com/",
+    "evidence_url": "https://docs.trmlabs.com/guides/chainabuse/welcome-to-chainabuse-api",
+    "best_for": "Check whether an address or URL has been reported for scams and contribute a structured report with supporting evidence.",
+    "chains": ["Bitcoin", "BNB Chain", "Cardano", "Ethereum", "Hedera", "Litecoin", "Polygon", "Solana", "Tron", "Avalanche", "MultiversX", "Arbitrum"],
+    "stages": ["observe", "validate", "monitor"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Search the exact address, URL or token identifier and review report count, category, public description and confidence score.",
+      "Corroborate the report with transaction evidence and primary sources before repeating an accusation.",
+      "Submit a factual report with evidence, or use the partner API for screening and batch reporting where entitled."
+    ],
+    "limitations": "Reports can be mistaken, unverified or malicious, and a confidence score is not a legal finding. Public API data excludes sensitive evidence and contact information, while enriched Chainabuse Pro access is gated and the former sanctions API is deprecated.",
+    "status_note": "Checked the Chainabuse homepage plus TRM-hosted Chainabuse API welcome and supported-blockchain pages on 2026-11-30; they document public reports and support, confidence scores, the listed 12 chains, partner APIs and gated Pro. No price amounts recorded."
+  },
+  {
+    "name": "TRM Labs",
+    "category": "commercial-forensics",
+    "url": "https://www.trmlabs.com/",
+    "evidence_url": "https://docs.trmlabs.com/",
+    "best_for": "Investigate illicit finance with wallet screening, transaction monitoring, entity attribution and documented confidence across a broad chain set.",
+    "chains": ["Bitcoin", "Ethereum", "Solana", "Tron", "BNB Chain", "Polygon", "Base", "Arbitrum", "Optimism", "Avalanche"],
+    "stages": ["observe", "trace", "attribute", "monitor", "analyze"],
+    "cost": "paid",
+    "how_to_use": [
+      "Request platform access and screen the seed address or transaction.",
+      "Inspect attribution source and confidence, direct and indirect exposure, counterparties and historical fund movement.",
+      "Create a monitoring rule or escalation, preserve the underlying evidence and corroborate material attribution before reporting."
+    ],
+    "limitations": "TRM's core intelligence is commercial and proprietary, so coverage, scoring logic and history depend on the contracted service. Attribution and indirect exposure are inferences rather than identity proof; a separate free sanctions API does not make the investigation platform free.",
+    "status_note": "Checked the TRM homepage, documentation, Wallet Screening product page and Sanctions API introduction on 2026-11-30; they document investigations, screening, monitoring, attribution confidence and screening across 184+ blockchains. The core platform is commercial and the separate sanctions API is free; no price amounts recorded."
+  },
+  {
+    "name": "Chainalysis Reactor",
+    "category": "commercial-forensics",
+    "url": "https://www.chainalysis.com/product/reactor/",
+    "evidence_url": "https://www.chainalysis.com/product/reactor/",
+    "best_for": "Trace transactions across chains, swaps, bridges and mixers in a licensed investigative graph linked to entity intelligence.",
+    "chains": ["Bitcoin", "Ethereum", "Solana", "Tron", "BNB Chain", "Polygon", "Base", "Arbitrum", "Optimism", "Avalanche", "XRP Ledger", "Stellar"],
+    "stages": ["observe", "trace", "attribute", "analyze"],
+    "cost": "paid",
+    "how_to_use": [
+      "Request a demo and license, then enter the seed address or transaction into Reactor.",
+      "Explore the graph across transfers, swaps, bridges and mixers, inspecting entity labels and source evidence at each step.",
+      "Annotate competing explanations, export a defensible exhibit and corroborate attribution independently before publication."
+    ],
+    "limitations": "Reactor is a licensed commercial platform with proprietary clustering and attribution data. Entity links and exposure are investigative inferences, not proof of legal identity or intent, and graph completeness varies by asset, chain and service behavior.",
+    "status_note": "Checked the official Chainalysis Reactor product page on 2026-11-30; it documents tracing across 27+ blockchains, entity attribution, swaps, bridges, mixers, KYT integration and demo/license access. No price amounts recorded."
+  },
+  {
+    "name": "Scorechain",
+    "category": "commercial-forensics",
+    "url": "https://www.scorechain.com/",
+    "evidence_url": "https://www.scorechain.com/products/flux-analysis",
+    "best_for": "Screen crypto addresses and investigate fund flows, counterparties and sanctions exposure with configurable risk monitoring.",
+    "chains": ["Bitcoin", "Ethereum", "Solana", "BNB Chain", "Polygon", "Avalanche", "Base", "Tron", "Arbitrum", "Optimism", "XRP Ledger", "Stellar"],
+    "stages": ["observe", "trace", "attribute", "monitor", "analyze"],
+    "cost": "freemium",
+    "how_to_use": [
+      "Book a platform demo or use the free wallet check for an initial address assessment.",
+      "Inspect risk indicators, direct and indirect exposure and the visual fund-flow graph.",
+      "Configure transaction monitoring or alerts for the investigated address set and export an audit-ready report."
+    ],
+    "limitations": "Scorechain's risk scores and attribution are proprietary, and the full platform, API and monitoring tools are commercial. The free sanctions API is non-commercial, rate-limited and best-effort with no SLA, so it is not equivalent to the full compliance platform.",
+    "status_note": "Checked the Scorechain homepage, free sanctions API page, documentation welcome and QuickNode getting-started page on 2026-11-30; they document screening, fund-flow analysis, 28+ chains, free non-commercial sanctions checks and paid platform/add-on access. No price amounts recorded."
+  },
+  {
+    "name": "viem",
+    "category": "open-source-library",
+    "url": "https://viem.sh/",
+    "evidence_url": "https://github.com/wevm/viem",
+    "best_for": "Build reproducible EVM extraction and monitoring scripts with typed transaction, log, ABI and contract primitives.",
+    "chains": ["Ethereum", "EVM-compatible networks"],
+    "stages": ["observe", "trace", "analyze", "monitor"],
+    "cost": "open-source",
+    "how_to_use": [
+      "Install viem and create a public client with an explicit chain and reliable RPC transport.",
+      "Use transaction, receipt, log and ABI actions such as getTransactionReceipt, getLogs and decodeEventLog to extract evidence.",
+      "Persist raw hashes, block numbers and log indexes, then add watchers or scheduled jobs with reorg and retry handling."
+    ],
+    "limitations": "viem is a client library, not a hosted dataset, indexer or attribution engine. Results depend on the chosen RPC provider and chain support, and scripts must handle rate limits, finality, reorganizations and missing data themselves.",
+    "status_note": "Checked viem.sh Getting Started and the wevm/viem repository on 2026-11-30; they document TypeScript Ethereum primitives, transaction and ABI/log actions, chain configuration and MIT licensing. No hosted data service is claimed."
+  },
+  {
+    "name": "Bitview",
+    "category": "api",
+    "url": "https://bitview.space/",
+    "evidence_url": "https://bitview.space/openapi.json",
+    "best_for": "Query Bitcoin chain data and aggregate UTXO summaries by output-creation height through a public API.",
+    "chains": ["Bitcoin"],
+    "stages": ["observe", "analyze"],
+    "cost": "free",
+    "how_to_use": [
+      "Read the OpenAPI schema and terms, then call a narrow Bitcoin endpoint that matches the block, transaction or aggregate needed.",
+      "Request /api/utxo-set only when the complete aggregate is necessary because the response is approximately 12.6 MB; otherwise use smaller targeted endpoints.",
+      "Retain the response height, timestamp and raw payload, compare repeated samples deliberately and avoid treating the third-party service as a privacy-preserving or always-available source."
+    ],
+    "limitations": "The API does not provide denomination buckets, individual UTXOs, addresses or entity labels, so it cannot support wallet attribution by itself. Public rate limits, outages and CORS restrictions can interrupt collection, and sending queries through a third-party service can expose network metadata or investigative interests.",
+    "status_note": "Checked the OpenAPI v0.13.0, terms, privacy policy and one direct /api/utxo-set response on 2026-12-01. The response was 12,623,503 bytes at height 978264 with matching origins arrays; these observations are not embedded as current data. Data is CC BY 4.0.",
+    "sources": ["Bitview OpenAPI schema", "Bitview terms and license", "Bitview privacy policy"]
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "historical": {
+    "label": "Historical distribution — not current",
+    "block_height": 892385,
+    "date": "2025-04-14",
+    "total_outputs": 173190861,
+    "source_name": "mempool research UTXO Set Report",
+    "source_url": "https://research.mempool.space/utxo-set-report/",
+    "method_note": "Counts and rounded BTC values are transcribed from the report's published size table for one pinned snapshot. Values are rounded to whole BTC by the source; do not treat them as exact sums or infer a more precise bin-boundary convention than the report documents.",
+    "bins": [
+      {"label": "0–1k sats", "count": 85072471, "btc_rounded": 419},
+      {"label": "1k–10k sats", "count": 23477440, "btc_rounded": 890},
+      {"label": "10k–100k sats", "count": 28164561, "btc_rounded": 10336},
+      {"label": "0.001–0.01 BTC", "count": 19806497, "btc_rounded": 69228},
+      {"label": "0.01–0.1 BTC", "count": 11402239, "btc_rounded": 367166},
+      {"label": "0.1–1 BTC", "count": 4155076, "btc_rounded": 1247224},
+      {"label": "1–5 BTC", "count": 821114, "btc_rounded": 1538722},
+      {"label": "5–10 BTC", "count": 115954, "btc_rounded": 785711},
+      {"label": "10–50 BTC", "count": 98901, "btc_rounded": 1980717},
+      {"label": "50–100 BTC", "count": 52454, "btc_rounded": 2950997},
+      {"label": ">100 BTC", "count": 24154, "btc_rounded": 10899587}
+    ]
+  },
+  "live": {
+    "label": "On-request UTXO summary by creation height — not denomination",
+    "endpoint": "https://bitview.space/api/utxo-set",
+    "schema_url": "https://bitview.space/openapi.json",
+    "schema_version_checked": "v0.13.0",
+    "terms_url": "https://bitview.space/terms/",
+    "privacy_url": "https://bitview.space/privacy/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Bitview (bitview.space), CC BY 4.0. This page derives count/supply totals and a largest-creation-height table from the response; it does not republish the full origins arrays.",
+    "approximate_bytes_checked": 12623503,
+    "cache_seconds": 900,
+    "max_response_bytes": 25000000,
+    "request_timeout_seconds": 120,
+    "meaning": "Entry i of origins.count and origins.supply is what remains unspent of block i's outputs. It contains no individual outpoints, addresses, labels, or denomination buckets.",
+    "exclusions": "Bitview's schema excludes OP_RETURN outputs, the genesis coinbase, and duplicate coinbases at blocks 91812 and 91722 once overwritten; it includes zero-value outputs. The historical report's population may therefore use different exclusions and must not be subtracted from this feed as if the methodologies were identical."
+  },
+  "chain_tip": {
+    "label": "Separate chain-tip check — does not update the UTXO histogram",
+    "endpoint": "https://mempool.space/api/blocks/tip/height",
+    "api_docs": "https://mempool.space/docs/api/rest",
+    "terms_url": "https://mempool.space/terms-of-service",
+    "privacy_url": "https://mempool.space/privacy-policy",
+    "cache_seconds": 60,
+    "request_timeout_seconds": 20
+  },
+  "distinctions": [
+    {"term": "Individual unspent output", "meaning": "One outpoint and its satoshi value. This is the unit in the historical size table; the table does not expose individual rows."},
+    {"term": "Aggregated address balance", "meaning": "The sum of current unspent outputs associated with an address. It is not the value of one output, and one address can have many UTXOs."},
+    {"term": "Wallet or entity holdings", "meaning": "A claimed grouping of addresses or clusters. It depends on clustering and attribution evidence; it is not directly recorded by the protocol."},
+    {"term": "Serialized bytes", "meaning": "The storage or wire size of data. Bytes are not an output count, a BTC amount, or a dollar value."},
+    {"term": "Dollar value", "meaning": "BTC multiplied by a timestamped price. This page does not convert historical BTC to dollars or claim a current market value."}
+  ],
+  "full_map_gap": "A current complete map of every unspent output by value and attributed owner would require an independently produced chain-state snapshot (for example Bitcoin Core dumptxoutset), a size index, block connect/disconnect handling, a curated label join, and backend hosting. The pinned historical report is aggregate-only. Bitview's endpoint is aggregate-by-creation-height only. Neither supplies live per-output ownership or labels. No such full map is provided here."
+}

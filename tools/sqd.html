@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQD · The Vigilance</title>
+<meta name="description" content="Query multi-chain block data over HTTP and build TypeScript indexers with the Squid or Pipes SDKs.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Tools</a> › <a href="index.html#cat-indexer-framework">Indexers &amp; pipelines</a></nav>
+<article class="tooldetail">
+  <header class="pagehead">
+    <p class="eyebrow">Indexers &amp; pipelines</p>
+    <h1>SQD</h1>
+    <p class="lede">Query multi-chain block data over HTTP and build TypeScript indexers with the Squid or Pipes SDKs.</p>
+    <p class="actions"><a class="button" href="https://sqd.dev/" rel="noopener" target="_blank">Open SQD ↗</a></p>
+  </header>
+  <dl class="facts">
+    <div><dt>Access model</dt><dd><span class="badge cost-freemium">Free tier</span><p class="muted small">Not a price quote. Check the provider for current plans and limits.</p></dd></div>
+    <div><dt>Chains</dt><dd>Ethereum, Solana, Bitcoin, BNB Chain, Polygon, Arbitrum, Optimism, Base</dd></div>
+    <div><dt>Workflow stages</dt><dd><a class="chip stage" href="../tools/index.html#stage=analyze">Analyze</a><a class="chip stage" href="../tools/index.html#stage=monitor">Monitor</a></dd></div>
+    <div><dt>Website</dt><dd><a href="https://sqd.dev/" rel="noopener" target="_blank">sqd.dev</a></dd></div>
+  </dl>
+  <div class="cols">
+    <div>
+      <section><h2>How to start</h2><ol class="steps"><li>Use the public Portal endpoint for development or a dedicated portal for production access.</li><li>POST a bounded dataset query to the stream endpoint and inspect blocks, transactions, logs or chain-specific records.</li><li>Build an indexer with the Squid or Pipes SDK, persist decoded data and deploy it to SQD Cloud or your own infrastructure.</li></ol></section>
+
+      <section><h2>Limits to keep in mind</h2><p>The public endpoint is intended for development and shared capacity, while production limits and SLAs depend on the portal plan. Dataset fields and finality differ by chain, and SQD supplies raw data tooling rather than entity labels.</p></section>
+      <section class="verify"><h2>Verification note</h2><p>Checked sqd.dev, docs.sqd.dev and the sqd-portal repository on 2026-11-30; the official site identifies SQD as formerly Subsquid and documents 110+ networks, a free public development endpoint, TypeScript SDKs, Cloud and an AGPL-licensed Portal. No price amounts recorded. Evidence: <a href="https://docs.sqd.dev/en/" rel="noopener" target="_blank">docs.sqd.dev/en/</a></p></section>
+    </div>
+    <aside class="xref"><section><h2>Other indexers &amp; pipelines</h2><p><a href="ponder.html">Ponder</a></p></section></aside>
+  </div>
+</article>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

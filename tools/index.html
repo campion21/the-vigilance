@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools · The Vigilance</title>
+<meta name="description" content="33 on-chain attribution and monitoring tools, filterable by stage, chain and access model.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<div class="pagehead">
+  <p class="eyebrow">Directory · 33 tools</p>
+  <h1>Tools</h1>
+  <p class="lede">A practical catalogue of explorers, tracing systems, datasets and monitoring infrastructure. Each entry describes real uses, limitations, cost model and the primary evidence consulted. Filter by workflow stage, chain or access model; check the provider for current features and pricing.</p>
+</div>
+<form class="filters" role="search" onsubmit="return false">
+  <label>Search <input type="search" id="q" placeholder="e.g. bridge, Solana, labels" autocomplete="off"></label>
+  <label>Stage <select id="f-stage"><option value="">All stages</option><option value="observe">Observe</option><option value="trace">Trace</option><option value="attribute">Attribute</option><option value="validate">Validate</option><option value="monitor">Monitor</option><option value="analyze">Analyze</option></select></label>
+  <label>Type <select id="f-cat"><option value="">All types</option><option value="explorer">Block explorers</option><option value="tx-debugger">Transaction debuggers</option><option value="graph-tracing">Graph &amp; tracing tools</option><option value="bridge-crosschain">Bridge &amp; cross-chain explorers</option><option value="decoder-utility">Decoders &amp; utilities</option><option value="commercial-forensics">Commercial forensics platforms</option><option value="entity-intel">Entity intelligence</option><option value="sanctions-screening">Sanctions &amp; risk screening</option><option value="scam-reporting">Scam &amp; abuse reports</option><option value="entity-alerts">Wallet &amp; entity alerts</option><option value="threat-detection">Threat detection</option><option value="incident-response">Incident response</option><option value="mempool">Mempool data</option><option value="webhook-stream-infra">Webhooks &amp; streams</option><option value="indexer-framework">Indexers &amp; pipelines</option><option value="sql-warehouse">SQL warehouses</option><option value="api">Data APIs</option><option value="node-rpc">Node &amp; RPC references</option><option value="open-source-library">Open-source libraries</option><option value="market-data">Market &amp; protocol data</option></select></label>
+  <label>Chain <select id="f-chain"><option value="">All chains</option><option value="ethereum">Ethereum</option><option value="polygon">Polygon</option><option value="arbitrum">Arbitrum</option><option value="solana">Solana</option><option value="base">Base</option><option value="bitcoin">Bitcoin</option><option value="optimism">Optimism</option><option value="avalanche">Avalanche</option><option value="tron">Tron</option><option value="bnb chain">BNB Chain</option><option value="bnb smart chain">BNB Smart Chain</option><option value="evm-compatible networks">EVM-compatible networks</option><option value="stellar">Stellar</option><option value="xrp ledger">XRP Ledger</option><option value="cardano">Cardano</option><option value="cross-chain">Cross-chain</option><option value="litecoin">Litecoin</option><option value="starknet">Starknet</option><option value="zksync era">zkSync Era</option><option value="bitcoin cash">Bitcoin Cash</option><option value="hedera">Hedera</option><option value="linea">Linea</option><option value="liquid">Liquid</option><option value="mantle">Mantle</option><option value="midnight (partial)">Midnight (partial)</option><option value="multiversx">MultiversX</option><option value="zcash">Zcash</option></select></label>
+  <label>Cost <select id="f-cost"><option value="">Any cost</option><option value="free">Free</option><option value="freemium">Free tier</option><option value="paid">Paid</option><option value="open-source">Open source</option></select></label>
+  <button class="button ghost clearfilters" type="reset">Clear filters</button>
+  <output id="count" aria-live="polite">33 tools</output>
+</form>
+<noscript><p class="notice">Filtering needs JavaScript. Every tool and category remains listed below without it.</p></noscript>
+<nav class="jump" aria-label="Tool types"><a href="#cat-explorer">Block explorers</a><a href="#cat-tx-debugger">Transaction debuggers</a><a href="#cat-graph-tracing">Graph &amp; tracing tools</a><a href="#cat-bridge-crosschain">Bridge &amp; cross-chain explorers</a><a href="#cat-decoder-utility">Decoders &amp; utilities</a><a href="#cat-commercial-forensics">Commercial forensics platforms</a><a href="#cat-entity-intel">Entity intelligence</a><a href="#cat-sanctions-screening">Sanctions &amp; risk screening</a><a href="#cat-scam-reporting">Scam &amp; abuse reports</a><a href="#cat-entity-alerts">Wallet &amp; entity alerts</a><a href="#cat-threat-detection">Threat detection</a><a href="#cat-incident-response">Incident response</a><a href="#cat-mempool">Mempool data</a><a href="#cat-webhook-stream-infra">Webhooks &amp; streams</a><a href="#cat-indexer-framework">Indexers &amp; pipelines</a><a href="#cat-sql-warehouse">SQL warehouses</a><a href="#cat-api">Data APIs</a><a href="#cat-node-rpc">Node &amp; RPC references</a><a href="#cat-open-source-library">Open-source libraries</a><a href="#cat-market-data">Market &amp; protocol data</a></nav>
+<div id="toolgroups">
+<section class="toolgroup" id="cat-explorer" data-group="explorer">
+  <header><h2>Block explorers</h2><p>The first stop for any address or transaction: balances, transfers, contract code and labels.</p></header>
+  <article class="toolrow" id="blockstream-explorer" data-stages="observe trace validate" data-cost="freemium" data-cat="explorer" data-chains="bitcoin|liquid" data-text="blockstream explorer inspect bitcoin and liquid transactions at the outpoint, script and confirmation level, including confidential-transaction and peg details where visible. bitcoin, liquid block explorers">
+  <div class="tr-main">
+    <h3><a href="../tools/blockstream-explorer.html">Blockstream Explorer</a></h3>
+    <p>Inspect Bitcoin and Liquid transactions at the outpoint, script and confirmation level, including confidential-transaction and peg details where visible.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Block explorers</span>
+    <span class="chains">Bitcoin, Liquid</span>
+  </div>
+</article>
+<article class="toolrow" id="etherscan" data-stages="observe trace analyze" data-cost="freemium" data-cat="explorer" data-chains="ethereum|bnb smart chain|polygon|arbitrum|optimism|base|avalanche" data-text="etherscan inspect ethereum transactions, addresses, token transfers, verified contracts and explorer labels before escalating to deeper tracing. ethereum, bnb smart chain, polygon, arbitrum, optimism, base, avalanche block explorers">
+  <div class="tr-main">
+    <h3><a href="../tools/etherscan.html">Etherscan</a></h3>
+    <p>Inspect Ethereum transactions, addresses, token transfers, verified contracts and explorer labels before escalating to deeper tracing.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Block explorers</span>
+    <span class="chains">Ethereum, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche</span>
+  </div>
+</article>
+<article class="toolrow" id="solscan" data-stages="observe trace analyze monitor" data-cost="freemium" data-cat="explorer" data-chains="solana" data-text="solscan decode solana accounts, transactions, token activity and program interactions in a browser and retain labeled evidence for follow-up. solana block explorers">
+  <div class="tr-main">
+    <h3><a href="../tools/solscan.html">Solscan</a></h3>
+    <p>Decode Solana accounts, transactions, token activity and program interactions in a browser and retain labeled evidence for follow-up.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Block explorers</span>
+    <span class="chains">Solana</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-tx-debugger" data-group="tx-debugger">
+  <header><h2>Transaction debuggers</h2><p>Decode complex EVM transactions: call traces, balance changes, state diffs and fund-flow views.</p></header>
+  <article class="toolrow" id="phalcon-explorer" data-stages="observe trace validate analyze" data-cost="freemium" data-cat="tx-debugger" data-chains="ethereum|solana|bnb smart chain|arbitrum|base|polygon|avalanche|optimism" data-text="phalcon explorer reconstruct a complex evm or solana transaction through invocation flow, fund flow, balance changes, state changes and debugging. ethereum, solana, bnb smart chain, arbitrum, base, polygon, avalanche, optimism transaction debuggers">
+  <div class="tr-main">
+    <h3><a href="../tools/phalcon-explorer.html">Phalcon Explorer</a></h3>
+    <p>Reconstruct a complex EVM or Solana transaction through invocation flow, fund flow, balance changes, state changes and debugging.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Transaction debuggers</span>
+    <span class="chains">Ethereum, Solana, BNB Smart Chain, Arbitrum, Base, Polygon, Avalanche, Optimism</span>
+  </div>
+</article>
+<article class="toolrow" id="tenderly" data-stages="observe trace validate analyze" data-cost="freemium" data-cat="tx-debugger" data-chains="ethereum|bnb smart chain|polygon|arbitrum|optimism|base|avalanche" data-text="tenderly debug evm transaction execution, inspect decoded state and asset changes, and test a hypothesis with simulation. ethereum, bnb smart chain, polygon, arbitrum, optimism, base, avalanche transaction debuggers">
+  <div class="tr-main">
+    <h3><a href="../tools/tenderly.html">Tenderly</a></h3>
+    <p>Debug EVM transaction execution, inspect decoded state and asset changes, and test a hypothesis with simulation.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Transaction debuggers</span>
+    <span class="chains">Ethereum, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-graph-tracing" data-group="graph-tracing">
+  <header><h2>Graph &amp; tracing tools</h2><p>Follow funds across many hops and see them as an investigation graph.</p></header>
+  <article class="toolrow" id="breadcrumbs" data-stages="trace attribute analyze monitor" data-cost="freemium" data-cat="graph-tracing" data-chains="ethereum|bitcoin|polygon|tron" data-text="breadcrumbs build and share a visual fund-flow graph with address labels, automated path discovery and case-oriented reports. ethereum, bitcoin, polygon, tron graph &amp; tracing tools">
+  <div class="tr-main">
+    <h3><a href="../tools/breadcrumbs.html">Breadcrumbs</a></h3>
+    <p>Build and share a visual fund-flow graph with address labels, automated path discovery and case-oriented reports.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Graph &amp; tracing tools</span>
+    <span class="chains">Ethereum, Bitcoin, Polygon, Tron</span>
+  </div>
+</article>
+<article class="toolrow" id="metasleuth" data-stages="trace attribute analyze monitor" data-cost="freemium" data-cat="graph-tracing" data-chains="bitcoin|ethereum|bnb smart chain|tron|solana|polygon|arbitrum|optimism|avalanche|base|linea|mantle" data-text="metasleuth follow address-level and cross-chain fund flows with automatic interaction highlighting, labels, notes and monitoring rules. bitcoin, ethereum, bnb smart chain, tron, solana, polygon, arbitrum, optimism, avalanche, base, linea, mantle graph &amp; tracing tools">
+  <div class="tr-main">
+    <h3><a href="../tools/metasleuth.html">MetaSleuth</a></h3>
+    <p>Follow address-level and cross-chain fund flows with automatic interaction highlighting, labels, notes and monitoring rules.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Graph &amp; tracing tools</span>
+    <span class="chains">Bitcoin, Ethereum, BNB Smart Chain, Tron, Solana, Polygon, Arbitrum, Optimism, Avalanche, Base, Linea, Mantle</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-bridge-crosschain" data-group="bridge-crosschain">
+  <header><h2>Bridge &amp; cross-chain explorers</h2><p>Match a deposit on one chain to its release on another.</p></header>
+  <article class="toolrow" id="wormholescan" data-stages="observe trace validate" data-cost="free" data-cat="bridge-crosschain" data-chains="ethereum|solana|bnb chain|polygon|arbitrum|optimism" data-text="wormholescan match wormhole bridge source and destination events using vaa identifiers, chain ids, transaction hashes and operation status. ethereum, solana, bnb chain, polygon, arbitrum, optimism bridge &amp; cross-chain explorers">
+  <div class="tr-main">
+    <h3><a href="../tools/wormholescan.html">Wormholescan</a></h3>
+    <p>Match Wormhole bridge source and destination events using VAA identifiers, chain IDs, transaction hashes and operation status.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-free">Free</span>
+    <span class="cat">Bridge &amp; cross-chain explorers</span>
+    <span class="chains">Ethereum, Solana, BNB Chain, Polygon, Arbitrum, Optimism</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-decoder-utility" data-group="decoder-utility">
+  <header><h2>Decoders &amp; utilities</h2><p>Signature databases, verified source, opcode references and converters for reading raw data.</p></header>
+  <article class="toolrow" id="4byte-directory" data-stages="observe validate analyze" data-cost="free" data-cat="decoder-utility" data-chains="ethereum|evm-compatible networks" data-text="4byte.directory look up candidate human-readable evm function or event signatures for a four-byte selector or event topic. ethereum, evm-compatible networks decoders &amp; utilities">
+  <div class="tr-main">
+    <h3><a href="../tools/4byte-directory.html">4byte.directory</a></h3>
+    <p>Look up candidate human-readable EVM function or event signatures for a four-byte selector or event topic.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-free">Free</span>
+    <span class="cat">Decoders &amp; utilities</span>
+    <span class="chains">Ethereum, EVM-compatible networks</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-commercial-forensics" data-group="commercial-forensics">
+  <header><h2>Commercial forensics platforms</h2><p>Professional investigation suites with proprietary attribution data, used by compliance teams and law enforcement.</p></header>
+  <article class="toolrow" id="chainalysis-reactor" data-stages="observe trace attribute analyze" data-cost="paid" data-cat="commercial-forensics" data-chains="bitcoin|ethereum|solana|tron|bnb chain|polygon|base|arbitrum|optimism|avalanche|xrp ledger|stellar" data-text="chainalysis reactor trace transactions across chains, swaps, bridges and mixers in a licensed investigative graph linked to entity intelligence. bitcoin, ethereum, solana, tron, bnb chain, polygon, base, arbitrum, optimism, avalanche, xrp ledger, stellar commercial forensics platforms">
+  <div class="tr-main">
+    <h3><a href="../tools/chainalysis-reactor.html">Chainalysis Reactor</a></h3>
+    <p>Trace transactions across chains, swaps, bridges and mixers in a licensed investigative graph linked to entity intelligence.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-paid">Paid</span>
+    <span class="cat">Commercial forensics platforms</span>
+    <span class="chains">Bitcoin, Ethereum, Solana, Tron, BNB Chain, Polygon, Base, Arbitrum, Optimism, Avalanche, XRP Ledger, Stellar</span>
+  </div>
+</article>
+<article class="toolrow" id="graphsense" data-stages="observe trace attribute analyze" data-cost="open-source" data-cat="commercial-forensics" data-chains="bitcoin|bitcoin cash|litecoin|zcash|ethereum|tron" data-text="graphsense run transparent, self-hosted cryptoasset graph investigations with path search, tag provenance and programmable analytics across supported ledgers. bitcoin, bitcoin cash, litecoin, zcash, ethereum, tron commercial forensics platforms">
+  <div class="tr-main">
+    <h3><a href="../tools/graphsense.html">GraphSense</a></h3>
+    <p>Run transparent, self-hosted cryptoasset graph investigations with path search, tag provenance and programmable analytics across supported ledgers.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-open-source">Open source</span>
+    <span class="cat">Commercial forensics platforms</span>
+    <span class="chains">Bitcoin, Bitcoin Cash, Litecoin, Zcash, Ethereum, Tron</span>
+  </div>
+</article>
+<article class="toolrow" id="scorechain" data-stages="observe trace attribute monitor analyze" data-cost="freemium" data-cat="commercial-forensics" data-chains="bitcoin|ethereum|solana|bnb chain|polygon|avalanche|base|tron|arbitrum|optimism|xrp ledger|stellar" data-text="scorechain screen crypto addresses and investigate fund flows, counterparties and sanctions exposure with configurable risk monitoring. bitcoin, ethereum, solana, bnb chain, polygon, avalanche, base, tron, arbitrum, optimism, xrp ledger, stellar commercial forensics platforms">
+  <div class="tr-main">
+    <h3><a href="../tools/scorechain.html">Scorechain</a></h3>
+    <p>Screen crypto addresses and investigate fund flows, counterparties and sanctions exposure with configurable risk monitoring.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Commercial forensics platforms</span>
+    <span class="chains">Bitcoin, Ethereum, Solana, BNB Chain, Polygon, Avalanche, Base, Tron, Arbitrum, Optimism, XRP Ledger, Stellar</span>
+  </div>
+</article>
+<article class="toolrow" id="trm-labs" data-stages="observe trace attribute monitor analyze" data-cost="paid" data-cat="commercial-forensics" data-chains="bitcoin|ethereum|solana|tron|bnb chain|polygon|base|arbitrum|optimism|avalanche" data-text="trm labs investigate illicit finance with wallet screening, transaction monitoring, entity attribution and documented confidence across a broad chain set. bitcoin, ethereum, solana, tron, bnb chain, polygon, base, arbitrum, optimism, avalanche commercial forensics platforms">
+  <div class="tr-main">
+    <h3><a href="../tools/trm-labs.html">TRM Labs</a></h3>
+    <p>Investigate illicit finance with wallet screening, transaction monitoring, entity attribution and documented confidence across a broad chain set.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-paid">Paid</span>
+    <span class="cat">Commercial forensics platforms</span>
+    <span class="chains">Bitcoin, Ethereum, Solana, Tron, BNB Chain, Polygon, Base, Arbitrum, Optimism, Avalanche</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-entity-intel" data-group="entity-intel">
+  <header><h2>Entity intelligence</h2><p>Platforms that associate addresses with entity claims, portfolios and alerts; labels remain inferences with provenance.</p></header>
+  <article class="toolrow" id="arkham-intelligence" data-stages="observe trace attribute monitor analyze" data-cost="freemium" data-cat="entity-intel" data-chains="ethereum|bitcoin|solana|tron|bnb chain|base|arbitrum|optimism" data-text="arkham intelligence explore entity-linked addresses, portfolios, transfers and alerts while distinguishing verified labels from lower-confidence predictions. ethereum, bitcoin, solana, tron, bnb chain, base, arbitrum, optimism entity intelligence">
+  <div class="tr-main">
+    <h3><a href="../tools/arkham-intelligence.html">Arkham Intelligence</a></h3>
+    <p>Explore entity-linked addresses, portfolios, transfers and alerts while distinguishing verified labels from lower-confidence predictions.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Entity intelligence</span>
+    <span class="chains">Ethereum, Bitcoin, Solana, Tron, BNB Chain, Base, Arbitrum, Optimism</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-sanctions-screening" data-group="sanctions-screening">
+  <header><h2>Sanctions &amp; risk screening</h2><p>Official lists and free screening tools for sanctioned or high-risk addresses.</p></header>
+  <article class="toolrow" id="ofac-sanctions-list-service" data-stages="validate monitor" data-cost="free" data-cat="sanctions-screening" data-chains="cross-chain" data-text="ofac sanctions list service check authoritative sdn and consolidated non-sdn data and document whether an address or name appears on an ofac list. cross-chain sanctions &amp; risk screening">
+  <div class="tr-main">
+    <h3><a href="../tools/ofac-sanctions-list-service.html">OFAC Sanctions List Service</a></h3>
+    <p>Check authoritative SDN and consolidated non-SDN data and document whether an address or name appears on an OFAC list.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-free">Free</span>
+    <span class="cat">Sanctions &amp; risk screening</span>
+    <span class="chains">Cross-chain</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-scam-reporting" data-group="scam-reporting">
+  <header><h2>Scam &amp; abuse reports</h2><p>Crowd-sourced and vendor-run reports of scams, phishing and drainers.</p></header>
+  <article class="toolrow" id="chainabuse" data-stages="observe validate monitor" data-cost="freemium" data-cat="scam-reporting" data-chains="bitcoin|bnb chain|cardano|ethereum|hedera|litecoin|polygon|solana|tron|avalanche|multiversx|arbitrum" data-text="chainabuse check whether an address or url has been reported for scams and contribute a structured report with supporting evidence. bitcoin, bnb chain, cardano, ethereum, hedera, litecoin, polygon, solana, tron, avalanche, multiversx, arbitrum scam &amp; abuse reports">
+  <div class="tr-main">
+    <h3><a href="../tools/chainabuse.html">Chainabuse</a></h3>
+    <p>Check whether an address or URL has been reported for scams and contribute a structured report with supporting evidence.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Scam &amp; abuse reports</span>
+    <span class="chains">Bitcoin, BNB Chain, Cardano, Ethereum, Hedera, Litecoin, Polygon, Solana, Tron, Avalanche, MultiversX, Arbitrum</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-entity-alerts" data-group="entity-alerts">
+  <header><h2>Wallet &amp; entity alerts</h2><p>Get notified when a specific wallet, entity or token moves.</p></header>
+  <article class="toolrow" id="openzeppelin-monitor" data-stages="monitor validate" data-cost="open-source" data-cat="entity-alerts" data-chains="ethereum|stellar|solana|midnight (partial)" data-text="openzeppelin monitor self-host configurable monitors for contract events, transactions, state conditions and notification channels. ethereum, stellar, solana, midnight (partial) wallet &amp; entity alerts">
+  <div class="tr-main">
+    <h3><a href="../tools/openzeppelin-monitor.html">OpenZeppelin Monitor</a></h3>
+    <p>Self-host configurable monitors for contract events, transactions, state conditions and notification channels.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-open-source">Open source</span>
+    <span class="cat">Wallet &amp; entity alerts</span>
+    <span class="chains">Ethereum, Stellar, Solana, Midnight (partial)</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-threat-detection" data-group="threat-detection">
+  <header><h2>Threat detection</h2><p>Real-time exploit, hack and anomaly detection for protocols and their users.</p></header>
+  <article class="toolrow" id="forta" data-stages="monitor validate analyze" data-cost="paid" data-cat="threat-detection" data-chains="ethereum|polygon|bnb chain|base" data-text="forta consume or build real-time detection-bot alerts for exploits, scams, anomalies and protocol-specific on-chain conditions. ethereum, polygon, bnb chain, base threat detection">
+  <div class="tr-main">
+    <h3><a href="../tools/forta.html">Forta</a></h3>
+    <p>Consume or build real-time detection-bot alerts for exploits, scams, anomalies and protocol-specific on-chain conditions.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-paid">Paid</span>
+    <span class="cat">Threat detection</span>
+    <span class="chains">Ethereum, Polygon, BNB Chain, Base</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-incident-response" data-group="incident-response">
+  <header><h2>Incident response</h2><p>Where to go when an exploit is live.</p></header>
+  <article class="toolrow" id="seal-911" data-stages="trace validate" data-cost="free" data-cat="incident-response" data-chains="cross-chain" data-text="seal 911 reach vetted volunteer security responders quickly during an active or imminent crypto security incident. cross-chain incident response">
+  <div class="tr-main">
+    <h3><a href="../tools/seal-911.html">SEAL 911</a></h3>
+    <p>Reach vetted volunteer security responders quickly during an active or imminent crypto security incident.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-free">Free</span>
+    <span class="cat">Incident response</span>
+    <span class="chains">Cross-chain</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-mempool" data-group="mempool">
+  <header><h2>Mempool data</h2><p>Watch transactions before they are confirmed, or study what the mempool looked like.</p></header>
+  <article class="toolrow" id="mempool-space" data-stages="observe trace validate monitor" data-cost="open-source" data-cat="mempool" data-chains="bitcoin" data-text="mempool.space read bitcoin transaction inputs, outputs, fees, confirmation status and unconfirmed mempool activity without relying on an account balance model. bitcoin mempool data">
+  <div class="tr-main">
+    <h3><a href="../tools/mempool-space.html">mempool.space</a></h3>
+    <p>Read Bitcoin transaction inputs, outputs, fees, confirmation status and unconfirmed mempool activity without relying on an account balance model.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-open-source">Open source</span>
+    <span class="cat">Mempool data</span>
+    <span class="chains">Bitcoin</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-webhook-stream-infra" data-group="webhook-stream-infra">
+  <header><h2>Webhooks &amp; streams</h2><p>Push-based infrastructure for building your own monitors and alert bots.</p></header>
+  <article class="toolrow" id="alchemy" data-stages="observe monitor analyze" data-cost="freemium" data-cat="webhook-stream-infra" data-chains="ethereum|solana|bnb smart chain|polygon|arbitrum|optimism|base|avalanche|starknet|zksync era" data-text="alchemy build address and transaction monitors using multi-chain rpc, indexed data apis and push webhooks. ethereum, solana, bnb smart chain, polygon, arbitrum, optimism, base, avalanche, starknet, zksync era webhooks &amp; streams">
+  <div class="tr-main">
+    <h3><a href="../tools/alchemy.html">Alchemy</a></h3>
+    <p>Build address and transaction monitors using multi-chain RPC, indexed data APIs and push webhooks.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Webhooks &amp; streams</span>
+    <span class="chains">Ethereum, Solana, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche, Starknet, zkSync Era</span>
+  </div>
+</article>
+<article class="toolrow" id="goldsky" data-stages="monitor analyze" data-cost="freemium" data-cat="webhook-stream-infra" data-chains="ethereum|solana|bitcoin|bnb smart chain|polygon|arbitrum|optimism|base|avalanche|tron" data-text="goldsky stream filtered blockchain data into a database or warehouse, deploy subgraphs and trigger webhooks without running indexers. ethereum, solana, bitcoin, bnb smart chain, polygon, arbitrum, optimism, base, avalanche, tron webhooks &amp; streams">
+  <div class="tr-main">
+    <h3><a href="../tools/goldsky.html">Goldsky</a></h3>
+    <p>Stream filtered blockchain data into a database or warehouse, deploy subgraphs and trigger webhooks without running indexers.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Webhooks &amp; streams</span>
+    <span class="chains">Ethereum, Solana, Bitcoin, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche, Tron</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-indexer-framework" data-group="indexer-framework">
+  <header><h2>Indexers &amp; pipelines</h2><p>Frameworks for turning raw chain data into your own queryable tables.</p></header>
+  <article class="toolrow" id="ponder" data-stages="analyze monitor" data-cost="open-source" data-cat="indexer-framework" data-chains="ethereum|evm-compatible networks" data-text="ponder build a custom typescript evm indexer that writes application-specific tables to postgres and exposes graphql or sql. ethereum, evm-compatible networks indexers &amp; pipelines">
+  <div class="tr-main">
+    <h3><a href="../tools/ponder.html">Ponder</a></h3>
+    <p>Build a custom TypeScript EVM indexer that writes application-specific tables to Postgres and exposes GraphQL or SQL.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-open-source">Open source</span>
+    <span class="cat">Indexers &amp; pipelines</span>
+    <span class="chains">Ethereum, EVM-compatible networks</span>
+  </div>
+</article>
+<article class="toolrow" id="sqd" data-stages="analyze monitor" data-cost="freemium" data-cat="indexer-framework" data-chains="ethereum|solana|bitcoin|bnb chain|polygon|arbitrum|optimism|base" data-text="sqd query multi-chain block data over http and build typescript indexers with the squid or pipes sdks. ethereum, solana, bitcoin, bnb chain, polygon, arbitrum, optimism, base indexers &amp; pipelines">
+  <div class="tr-main">
+    <h3><a href="../tools/sqd.html">SQD</a></h3>
+    <p>Query multi-chain block data over HTTP and build TypeScript indexers with the Squid or Pipes SDKs.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Indexers &amp; pipelines</span>
+    <span class="chains">Ethereum, Solana, Bitcoin, BNB Chain, Polygon, Arbitrum, Optimism, Base</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-sql-warehouse" data-group="sql-warehouse">
+  <header><h2>SQL warehouses</h2><p>Decoded, queryable blockchain data for analysis at scale.</p></header>
+  <article class="toolrow" id="allium" data-stages="analyze monitor" data-cost="paid" data-cat="sql-warehouse" data-chains="ethereum|solana|bitcoin|bnb smart chain|polygon|arbitrum|optimism|base|avalanche|tron" data-text="allium run institutional sql analytics or deliver historical and real-time blockchain data into an existing warehouse or application. ethereum, solana, bitcoin, bnb smart chain, polygon, arbitrum, optimism, base, avalanche, tron sql warehouses">
+  <div class="tr-main">
+    <h3><a href="../tools/allium.html">Allium</a></h3>
+    <p>Run institutional SQL analytics or deliver historical and real-time blockchain data into an existing warehouse or application.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-paid">Paid</span>
+    <span class="cat">SQL warehouses</span>
+    <span class="chains">Ethereum, Solana, Bitcoin, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche, Tron</span>
+  </div>
+</article>
+<article class="toolrow" id="dune" data-stages="analyze monitor" data-cost="freemium" data-cat="sql-warehouse" data-chains="ethereum|solana|bitcoin|bnb smart chain|polygon|arbitrum|optimism|base|avalanche|tron" data-text="dune query decoded blockchain tables with sql, build reproducible dashboards and schedule monitoring against historical on-chain activity. ethereum, solana, bitcoin, bnb smart chain, polygon, arbitrum, optimism, base, avalanche, tron sql warehouses">
+  <div class="tr-main">
+    <h3><a href="../tools/dune.html">Dune</a></h3>
+    <p>Query decoded blockchain tables with SQL, build reproducible dashboards and schedule monitoring against historical on-chain activity.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">SQL warehouses</span>
+    <span class="chains">Ethereum, Solana, Bitcoin, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche, Tron</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-api" data-group="api">
+  <header><h2>Data APIs</h2><p>Programmatic access to blocks, transactions, balances and labels.</p></header>
+  <article class="toolrow" id="bitquery" data-stages="observe trace analyze monitor" data-cost="freemium" data-cat="api" data-chains="ethereum|solana|bitcoin|bnb chain|polygon|arbitrum|optimism|base|tron|avalanche|cardano|xrp ledger" data-text="bitquery query decoded multi-chain transfers, trades, balances and contract data through graphql and stream selected data in real time. ethereum, solana, bitcoin, bnb chain, polygon, arbitrum, optimism, base, tron, avalanche, cardano, xrp ledger data apis">
+  <div class="tr-main">
+    <h3><a href="../tools/bitquery.html">Bitquery</a></h3>
+    <p>Query decoded multi-chain transfers, trades, balances and contract data through GraphQL and stream selected data in real time.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Data APIs</span>
+    <span class="chains">Ethereum, Solana, Bitcoin, BNB Chain, Polygon, Arbitrum, Optimism, Base, Tron, Avalanche, Cardano, XRP Ledger</span>
+  </div>
+</article>
+<article class="toolrow" id="bitview" data-stages="observe analyze" data-cost="free" data-cat="api" data-chains="bitcoin" data-text="bitview query bitcoin chain data and aggregate utxo summaries by output-creation height through a public api. bitcoin data apis">
+  <div class="tr-main">
+    <h3><a href="../tools/bitview.html">Bitview</a></h3>
+    <p>Query Bitcoin chain data and aggregate UTXO summaries by output-creation height through a public API.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-free">Free</span>
+    <span class="cat">Data APIs</span>
+    <span class="chains">Bitcoin</span>
+  </div>
+</article>
+<article class="toolrow" id="goldrush" data-stages="observe trace analyze" data-cost="paid" data-cat="api" data-chains="ethereum|bitcoin|solana|bnb smart chain|polygon|arbitrum|optimism|base|avalanche|tron" data-text="goldrush retrieve normalized multi-chain balances, transactions, logs, traces and token metadata through covalent&#x27;s current goldrush api. ethereum, bitcoin, solana, bnb smart chain, polygon, arbitrum, optimism, base, avalanche, tron data apis">
+  <div class="tr-main">
+    <h3><a href="../tools/goldrush.html">GoldRush</a></h3>
+    <p>Retrieve normalized multi-chain balances, transactions, logs, traces and token metadata through Covalent&#x27;s current GoldRush API.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-paid">Paid</span>
+    <span class="cat">Data APIs</span>
+    <span class="chains">Ethereum, Bitcoin, Solana, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche, Tron</span>
+  </div>
+</article>
+<article class="toolrow" id="moralis" data-stages="observe monitor analyze" data-cost="paid" data-cat="api" data-chains="ethereum|solana|bitcoin|bnb chain|polygon|arbitrum|optimism|base|avalanche|tron" data-text="moralis fetch decoded wallet, token and blockchain data through a unified api and push monitored events through streams. ethereum, solana, bitcoin, bnb chain, polygon, arbitrum, optimism, base, avalanche, tron data apis">
+  <div class="tr-main">
+    <h3><a href="../tools/moralis.html">Moralis</a></h3>
+    <p>Fetch decoded wallet, token and blockchain data through a unified API and push monitored events through Streams.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-paid">Paid</span>
+    <span class="cat">Data APIs</span>
+    <span class="chains">Ethereum, Solana, Bitcoin, BNB Chain, Polygon, Arbitrum, Optimism, Base, Avalanche, Tron</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-node-rpc" data-group="node-rpc">
+  <header><h2>Node &amp; RPC references</h2><p>Go to the source: run or query a node directly for traces and raw data.</p></header>
+  <article class="toolrow" id="quicknode" data-stages="observe validate analyze monitor" data-cost="paid" data-cat="node-rpc" data-chains="ethereum|solana|bnb smart chain|polygon|arbitrum|optimism|base|avalanche|starknet|zksync era" data-text="quicknode read raw chain state over managed rpc and add filtered streams or webhooks without operating nodes. ethereum, solana, bnb smart chain, polygon, arbitrum, optimism, base, avalanche, starknet, zksync era node &amp; rpc references">
+  <div class="tr-main">
+    <h3><a href="../tools/quicknode.html">QuickNode</a></h3>
+    <p>Read raw chain state over managed RPC and add filtered streams or webhooks without operating nodes.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-paid">Paid</span>
+    <span class="cat">Node &amp; RPC references</span>
+    <span class="chains">Ethereum, Solana, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche, Starknet, zkSync Era</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-open-source-library" data-group="open-source-library">
+  <header><h2>Open-source libraries</h2><p>Code you can use to build your own extractors, heuristics and monitors.</p></header>
+  <article class="toolrow" id="viem" data-stages="observe trace analyze monitor" data-cost="open-source" data-cat="open-source-library" data-chains="ethereum|evm-compatible networks" data-text="viem build reproducible evm extraction and monitoring scripts with typed transaction, log, abi and contract primitives. ethereum, evm-compatible networks open-source libraries">
+  <div class="tr-main">
+    <h3><a href="../tools/viem.html">viem</a></h3>
+    <p>Build reproducible EVM extraction and monitoring scripts with typed transaction, log, ABI and contract primitives.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-open-source">Open source</span>
+    <span class="cat">Open-source libraries</span>
+    <span class="chains">Ethereum, EVM-compatible networks</span>
+  </div>
+</article>
+</section><section class="toolgroup" id="cat-market-data" data-group="market-data">
+  <header><h2>Market &amp; protocol data</h2><p>Prices, TVL, fees and protocol metrics that give on-chain events market context.</p></header>
+  <article class="toolrow" id="defillama" data-stages="analyze monitor" data-cost="freemium" data-cat="market-data" data-chains="ethereum|solana|bnb chain|polygon|arbitrum|optimism|base|avalanche|tron|bitcoin" data-text="defillama add protocol tvl, volume, fees, yields, stablecoin supply, unlocks and market context to an on-chain observation. ethereum, solana, bnb chain, polygon, arbitrum, optimism, base, avalanche, tron, bitcoin market &amp; protocol data">
+  <div class="tr-main">
+    <h3><a href="../tools/defillama.html">DefiLlama</a></h3>
+    <p>Add protocol TVL, volume, fees, yields, stablecoin supply, unlocks and market context to an on-chain observation.</p>
+  </div>
+  <div class="tr-meta">
+    <span class="badge cost-freemium">Free tier</span>
+    <span class="cat">Market &amp; protocol data</span>
+    <span class="chains">Ethereum, Solana, BNB Chain, Polygon, Arbitrum, Optimism, Base, Avalanche, Tron, Bitcoin</span>
+  </div>
+</article>
+</section>
+</div>
+<p class="empty" id="empty" role="status" hidden>No tools match those filters. Clear a filter or try a broader search.</p>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

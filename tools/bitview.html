@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitview · The Vigilance</title>
+<meta name="description" content="Query Bitcoin chain data and aggregate UTXO summaries by output-creation height through a public API.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Tools</a> › <a href="index.html#cat-api">Data APIs</a></nav>
+<article class="tooldetail">
+  <header class="pagehead">
+    <p class="eyebrow">Data APIs</p>
+    <h1>Bitview</h1>
+    <p class="lede">Query Bitcoin chain data and aggregate UTXO summaries by output-creation height through a public API.</p>
+    <p class="actions"><a class="button" href="https://bitview.space/" rel="noopener" target="_blank">Open Bitview ↗</a></p>
+  </header>
+  <dl class="facts">
+    <div><dt>Access model</dt><dd><span class="badge cost-free">Free</span><p class="muted small">Not a price quote. Check the provider for current plans and limits.</p></dd></div>
+    <div><dt>Chains</dt><dd>Bitcoin</dd></div>
+    <div><dt>Workflow stages</dt><dd><a class="chip stage" href="../tools/index.html#stage=observe">Observe</a><a class="chip stage" href="../tools/index.html#stage=analyze">Analyze</a></dd></div>
+    <div><dt>Website</dt><dd><a href="https://bitview.space/" rel="noopener" target="_blank">bitview.space</a></dd></div>
+  </dl>
+  <div class="cols">
+    <div>
+      <section><h2>How to start</h2><ol class="steps"><li>Read the OpenAPI schema and terms, then call a narrow Bitcoin endpoint that matches the block, transaction or aggregate needed.</li><li>Request /api/utxo-set only when the complete aggregate is necessary because the response is approximately 12.6 MB; otherwise use smaller targeted endpoints.</li><li>Retain the response height, timestamp and raw payload, compare repeated samples deliberately and avoid treating the third-party service as a privacy-preserving or always-available source.</li></ol></section>
+      <section><h2>Related library sources</h2><ul>['<a href="../library.html#bitview-openapi-schema">Bitview OpenAPI schema</a>', '<a href="../library.html#bitview-terms-and-license">Bitview terms and license</a>', '<a href="../library.html#bitview-privacy-policy">Bitview privacy policy</a>']</ul></section>
+      <section><h2>Limits to keep in mind</h2><p>The API does not provide denomination buckets, individual UTXOs, addresses or entity labels, so it cannot support wallet attribution by itself. Public rate limits, outages and CORS restrictions can interrupt collection, and sending queries through a third-party service can expose network metadata or investigative interests.</p></section>
+      <section class="verify"><h2>Verification note</h2><p>Checked the OpenAPI v0.13.0, terms, privacy policy and one direct /api/utxo-set response on 2026-12-01. The response was 12,623,503 bytes at height 978264 with matching origins arrays; these observations are not embedded as current data. Data is CC BY 4.0. Evidence: <a href="https://bitview.space/openapi.json" rel="noopener" target="_blank">bitview.space/openapi.json</a></p></section>
+    </div>
+    <aside class="xref"><section><h2>Other data apis</h2><p><a href="bitquery.html">Bitquery</a>, <a href="goldrush.html">GoldRush</a>, <a href="moralis.html">Moralis</a></p></section></aside>
+  </div>
+</article>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Common-input ownership",
+    "model": "utxo",
+    "signal_strength": "moderate",
+    "description": "Inputs spent together in a Bitcoin transaction are often assumed to share a controller. Treat the resulting address group as a hypothesis, not a wallet or legal identity, and record the transaction that supports each edge.",
+    "false_positives": ["CoinJoin and PayJoin deliberately combine inputs from different participants.", "Collaborative custody, batched payments and shared services can also produce multi-party transactions."],
+    "tools": ["mempool.space", "Blockstream Explorer"],
+    "sources": ["GraphSense TagPack format", "PayJoin BIP-78"],
+    "source_urls": ["https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks", "https://github.com/bitcoin/bips/blob/master/bip-0078.mediawiki"]
+  },
+  {
+    "name": "Change-output detection",
+    "model": "utxo",
+    "signal_strength": "weak",
+    "description": "A transaction output that returns excess value to the spender may be change. Script type, wallet fingerprint and subsequent spending can support a guess, but no output is marked as change by consensus.",
+    "false_positives": ["The largest output is not necessarily change; a payment can be larger than the change.", "Batched payouts, exchange withdrawals and multiple recipients can resemble wallet change behavior."],
+    "tools": ["mempool.space", "Blockstream Explorer"],
+    "sources": ["Bitcoin Core transaction documentation"],
+    "source_urls": ["https://developer.bitcoin.org/devguide/transactions.html"]
+  },
+  {
+    "name": "Address reuse and peel chains",
+    "model": "utxo",
+    "signal_strength": "moderate",
+    "description": "Repeated use of an address, or a sequence that spends a large output and carries a remainder forward, can support a behavioral link. State the observed sequence and look for alternative transaction builders.",
+    "false_positives": ["A custodian can reuse addresses for unrelated customers.", "Payment processors and automated services can create peel-like sequences without a single beneficial owner."],
+    "tools": ["mempool.space", "Blockstream Explorer"],
+    "sources": ["GraphSense TagPack format"],
+    "source_urls": ["https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks"]
+  },
+  {
+    "name": "Collaborative-transaction exclusion",
+    "model": "utxo",
+    "signal_strength": "strong",
+    "description": "Before applying ownership heuristics, check whether the transaction structure is consistent with CoinJoin, PayJoin or another collaborative construction. An identified counterexample should reduce or block the inferred common-owner edge.",
+    "false_positives": ["A structure that resembles CoinJoin is not automatically one; absence of obvious markers does not prove ordinary single-party spending."],
+    "tools": ["mempool.space"],
+    "sources": ["PayJoin BIP-78", "GraphSense TagPack format"],
+    "source_urls": ["https://github.com/bitcoin/bips/blob/master/bip-0078.mediawiki", "https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks"]
+  },
+  {
+    "name": "Gas-funding relationship",
+    "model": "account",
+    "signal_strength": "weak",
+    "description": "An account funded with native currency by another account may have an operational relationship. Record the funding transaction and direction, but keep the funding link separate from an ownership claim.",
+    "false_positives": ["Exchanges, faucets, relayers and account-abstraction paymasters can fund many unrelated accounts.", "A shared funder does not establish a shared signer, beneficiary or legal identity."],
+    "tools": ["Etherscan", "Phalcon Explorer"],
+    "sources": ["Ethereum transaction documentation"],
+    "source_urls": ["https://ethereum.org/en/developers/docs/transactions/"]
+  },
+  {
+    "name": "Deposit-address reuse",
+    "model": "account",
+    "signal_strength": "moderate",
+    "description": "Repeated deposits to a service-associated address, followed by sweeps, can support a service relationship. The address may be service-controlled while each sender is a different customer.",
+    "false_positives": ["A merchant or custodian may reuse one deposit address for many unrelated senders.", "A label can be stale, wrong, or describe a different role such as hot wallet, reserve wallet or settlement address."],
+    "tools": ["Etherscan", "Arkham Intelligence"],
+    "sources": ["GraphSense TagPack format"],
+    "source_urls": ["https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks"]
+  },
+  {
+    "name": "Exchange-flow interpretation",
+    "model": "both",
+    "signal_strength": "weak",
+    "description": "A transfer to an exchange-associated address is an observed flow. Interpreting it as a sale, a customer deposit, treasury rebalancing or accumulation requires separate evidence and a defined, versioned address set.",
+    "false_positives": ["Internal hot/cold movements and deposit sweeps can dominate apparent net flows.", "A deposit does not prove a sale; a withdrawal does not identify the eventual beneficial owner."],
+    "tools": ["Arkham Intelligence", "Dune", "DefiLlama"],
+    "sources": ["GraphSense TagPack format"],
+    "source_urls": ["https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks"]
+  },
+  {
+    "name": "Bridge message correlation",
+    "model": "both",
+    "signal_strength": "moderate",
+    "description": "Match source and destination events using the bridge's message identifier, chain IDs and asset details. Timing or amount similarity alone is weaker than a protocol-level match.",
+    "false_positives": ["Relayers and bridge contracts serve many unrelated users.", "Pending, failed, refunded or wrapped/burned flows can look like completed transfers."],
+    "tools": ["Wormholescan", "Etherscan"],
+    "sources": ["Wormhole documentation"],
+    "source_urls": ["https://docs.wormhole.com/"]
+  },
+  {
+    "name": "Timing and behavioral similarity",
+    "model": "both",
+    "signal_strength": "weak",
+    "description": "Similar timing, amounts, contract interactions or funding patterns can generate leads. Use them to choose what to inspect next, not as standalone attribution.",
+    "false_positives": ["Coincidence is common in high-volume markets.", "Bots and services can imitate behavior, and shared infrastructure creates apparent similarity."],
+    "tools": ["Etherscan", "Dune", "Arkham Intelligence"],
+    "sources": ["Ethereum transaction documentation"],
+    "source_urls": ["https://ethereum.org/en/developers/docs/transactions/"]
+  },
+  {
+    "name": "Name-service and social linkage",
+    "model": "account",
+    "signal_strength": "weak",
+    "description": "A name-service record or a public profile that names an address is evidence of an association. Check who controls the record, when it was set and whether the entity itself published it.",
+    "false_positives": ["Records expire, change owners, or can be set by someone other than the named party.", "A social profile assertion is not proof of key control or legal identity."],
+    "tools": ["Etherscan", "Arkham Intelligence"],
+    "sources": ["Ethereum name service documentation"],
+    "source_urls": ["https://docs.ens.docs.ethereum.org/"]
+  },
+  {
+    "name": "Exact sanctions-list match",
+    "model": "both",
+    "signal_strength": "strong",
+    "description": "An exact address match in a current official digital-currency listing supports the statement that the authority listed that address in that dataset version. It does not identify every controller or prove beneficial ownership.",
+    "false_positives": ["Old snapshots can be stale; similar strings can belong to different networks.", "A listing is an authority's action, not a complete ownership map or a finding about an unrelated address."],
+    "tools": ["OFAC Sanctions List Service"],
+    "sources": ["OFAC SDN data formats", "GraphSense TagPack format"],
+    "source_urls": ["https://ofac.treasury.gov/specially-designated-nationals-list-data-formats-data-schemas", "https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks"]
+  }
+]

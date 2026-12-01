@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>viem · The Vigilance</title>
+<meta name="description" content="Build reproducible EVM extraction and monitoring scripts with typed transaction, log, ABI and contract primitives.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Tools</a> › <a href="index.html#cat-open-source-library">Open-source libraries</a></nav>
+<article class="tooldetail">
+  <header class="pagehead">
+    <p class="eyebrow">Open-source libraries</p>
+    <h1>viem</h1>
+    <p class="lede">Build reproducible EVM extraction and monitoring scripts with typed transaction, log, ABI and contract primitives.</p>
+    <p class="actions"><a class="button" href="https://viem.sh/" rel="noopener" target="_blank">Open viem ↗</a></p>
+  </header>
+  <dl class="facts">
+    <div><dt>Access model</dt><dd><span class="badge cost-open-source">Open source</span><p class="muted small">Not a price quote. Check the provider for current plans and limits.</p></dd></div>
+    <div><dt>Chains</dt><dd>Ethereum, EVM-compatible networks</dd></div>
+    <div><dt>Workflow stages</dt><dd><a class="chip stage" href="../tools/index.html#stage=observe">Observe</a><a class="chip stage" href="../tools/index.html#stage=trace">Trace</a><a class="chip stage" href="../tools/index.html#stage=analyze">Analyze</a><a class="chip stage" href="../tools/index.html#stage=monitor">Monitor</a></dd></div>
+    <div><dt>Website</dt><dd><a href="https://viem.sh/" rel="noopener" target="_blank">viem.sh</a></dd></div>
+  </dl>
+  <div class="cols">
+    <div>
+      <section><h2>How to start</h2><ol class="steps"><li>Install viem and create a public client with an explicit chain and reliable RPC transport.</li><li>Use transaction, receipt, log and ABI actions such as getTransactionReceipt, getLogs and decodeEventLog to extract evidence.</li><li>Persist raw hashes, block numbers and log indexes, then add watchers or scheduled jobs with reorg and retry handling.</li></ol></section>
+
+      <section><h2>Limits to keep in mind</h2><p>viem is a client library, not a hosted dataset, indexer or attribution engine. Results depend on the chosen RPC provider and chain support, and scripts must handle rate limits, finality, reorganizations and missing data themselves.</p></section>
+      <section class="verify"><h2>Verification note</h2><p>Checked viem.sh Getting Started and the wevm/viem repository on 2026-11-30; they document TypeScript Ethereum primitives, transaction and ABI/log actions, chain configuration and MIT licensing. No hosted data service is claimed. Evidence: <a href="https://github.com/wevm/viem" rel="noopener" target="_blank">github.com/wevm/viem</a></p></section>
+    </div>
+    <aside class="xref"></aside>
+  </div>
+</article>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitcoin wallet and UTXO investigation · The Vigilance</title>
+<meta name="description" content="What can a Bitcoin transaction tell us about a wallet or entity?">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html" aria-current="page">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Monitoring playbooks</a></nav>
+<div class="pagehead"><p class="eyebrow">Playbook</p><h1>Bitcoin wallet and UTXO investigation</h1><p class="lede">Bitcoin records transaction outputs, not account balances. A cluster can contain multiple addresses, and an address can appear in multiple outputs; neither is automatically a person or a single economic actor.</p></div>
+<div class="cols">
+<div class="prose">
+<section><h2>Signals worth an alert</h2><ul><li>A large spend of previously dormant outputs, especially from a source-supported treasury or custodian address.</li><li>A sequence of transaction outputs consistent with consolidation, change or a peel chain.</li></ul></section>
+<section><h2>Set it up</h2><ol class="workflow"><li><strong>Read the transaction</strong><p>Inspect each input’s previous output and each output’s value and script type. Record the transaction ID, block height, confirmation status and amounts in satoshis.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/mempool-space.html">mempool.space</a></p></li><li><strong>Explore cautiously</strong><p>Trace selected outputs onward and evaluate common-input and change heuristics; check for CoinJoin, PayJoin, exchange batching and collaborative transactions before clustering.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/mempool-space.html">mempool.space</a>, <a class="toollink" href="../tools/blockstream-explorer.html">Blockstream Explorer</a></p></li><li><strong>Corroborate labels</strong><p>Check whether a source directly names an address and record when and how it was published. A single tag, address balance or repeated round amount is not proof of a named owner.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/arkham-intelligence.html">Arkham Intelligence</a></p></li><li><strong>Set a watch</strong><p>For known addresses or transaction outputs, monitor for spending and subsequent confirmations; label mempool events as unconfirmed and revisit after blocks or a reorganization.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/mempool-space.html">mempool.space</a></p></li></ol></section>
+<section><h2>Data to use</h2><ul><li>Outpoint (transaction ID and output index), value in satoshis, script type, creating block and spending transaction if any.</li><li>Evidence for each cluster link and entity label; observation time and confidence.</li></ul></section>
+<section><h2>Common false alarms</h2><ul class="warn"><li>CoinJoin and PayJoin can invalidate common-input ownership; batched payouts and exchange consolidation complicate change inference.</li><li>Dusting creates unsolicited links; the largest output is not necessarily a payment or change.</li><li>Not every script has a conventional address and one address can hold multiple UTXOs.</li></ul></section>
+<section><h2>What a good alert says</h2><ul><li>The outpoints observed, their value and status, and links to transactions.</li><li>Which links are observations, which are heuristics, and which entity labels have primary evidence.</li></ul></section>
+</div>
+<aside class="xref"><section><h2>Toolbox</h2><ul class="toolbox"><li><a href="../tools/arkham-intelligence.html">Arkham Intelligence</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/blockstream-explorer.html">Blockstream Explorer</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/mempool-space.html">mempool.space</a> <span class="badge cost-open-source">Open source</span></li></ul></section><section><h2>Other playbooks</h2><ul><li><a href="exchange-inflows-and-outflows.html">Exchange inflows and outflows</a></li><li><a href="token-unlocks-and-treasury-transfers.html">Token unlocks and treasury transfers</a></li><li><a href="protocol-exploit-and-incident-triage.html">Protocol exploit and incident triage</a></li><li><a href="bridge-and-cross-chain-flows.html">Bridge and cross-chain flows</a></li><li><a href="design-an-alert-that-analysts-can-trust.html">Design an alert that analysts can trust</a></li></ul></section></aside>
+</div>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

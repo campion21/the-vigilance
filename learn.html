@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning paths · The Vigilance</title>
+<meta name="description" content="A cross-referenced field guide to on-chain attribution and monitoring: tools, methods, playbooks and sources.">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="index.html">Home</a><a href="start.html">Start here</a><a href="tools/index.html">Tools</a><a href="bitcoin.html">Bitcoin UTXO map</a><a href="methodology.html">Methodology</a><a href="playbooks/index.html">Monitoring playbooks</a><a href="learn.html" aria-current="page">Learning paths</a><a href="library.html">Library</a><a href="matrix.html">Cross-reference</a><a href="glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<div class="pagehead"><p class="eyebrow">Learn</p><h1>Learning paths</h1>
+<p class="lede">Ordered study plans that pair reading with hands-on exercises on real, public data. Each step links to the tools and sources it uses.</p></div>
+<nav class="jump"><a href="#foundations-read-the-chain">Foundations: read the chain</a><a href="#attribution-under-uncertainty">Attribution under uncertainty</a><a href="#monitoring-and-market-context">Monitoring and market context</a></nav>
+<section class="path" id="foundations-read-the-chain"><header><p class="eyebrow">Beginner · 2–4 hours</p><h2>Foundations: read the chain</h2><p>Learn the transaction models before trying to name an entity.</p></header><ol class="pathsteps"><li><span class="num">01</span><div><strong>Learn the UTXO model</strong><p>Study inputs, outputs, outpoints, fees and change. Bitcoin transactions spend specific previous outputs; an address is not an account.</p>
+
+<p class="uses"><span>Practice with</span> <a class="toollink" href="tools/mempool-space.html">mempool.space</a></p>
+<p class="exercise"><span>Exercise</span> Open a recent confirmed Bitcoin transaction. Identify each input’s previous outpoint, all output amounts and the transaction fee.</p></div></li><li><span class="num">02</span><div><strong>Read an account-based transaction</strong><p>Compare native transfers, smart-contract calls, token transfer events and internal call traces on Ethereum.</p>
+
+<p class="uses"><span>Practice with</span> <a class="toollink" href="tools/etherscan.html">Etherscan</a>, <a class="toollink" href="tools/phalcon-explorer.html">Phalcon Explorer</a></p>
+<p class="exercise"><span>Exercise</span> Inspect a public ERC-20 transfer and compare the transaction input, emitted logs and token contract address.</p></div></li><li><span class="num">03</span><div><strong>Write an observation, not a story</strong><p>Use the methodology template to distinguish what an explorer shows from what you believe it means.</p>
+
+<p class="uses"><span>Practice with</span> <a class="toollink" href="tools/etherscan.html">Etherscan</a>, <a class="toollink" href="tools/mempool-space.html">mempool.space</a></p>
+<p class="exercise"><span>Exercise</span> Write three verifiable facts and two questions a transaction alone cannot answer.</p></div></li></ol></section><section class="path" id="attribution-under-uncertainty"><header><p class="eyebrow">Intermediate · 3–6 hours</p><h2>Attribution under uncertainty</h2><p>Move from observed transactions to carefully sourced, falsifiable entity claims.</p></header><ol class="pathsteps"><li><span class="num">01</span><div><strong>Learn heuristic failure modes</strong><p>Review common-input ownership, change detection, gas funding and bridge relationships, including their counterexamples.</p>
+
+<p class="uses"><span>Practice with</span> <a class="toollink" href="tools/mempool-space.html">mempool.space</a>, <a class="toollink" href="tools/etherscan.html">Etherscan</a></p>
+<p class="exercise"><span>Exercise</span> Explain why a collaborative Bitcoin transaction can defeat the common-input heuristic.</p></div></li><li><span class="num">02</span><div><strong>Assess a public label</strong><p>Compare the label with the primary source and its observation date. A service’s custody and the identity of a customer are distinct claims.</p>
+
+<p class="uses"><span>Practice with</span> <a class="toollink" href="tools/arkham-intelligence.html">Arkham Intelligence</a>, <a class="toollink" href="tools/etherscan.html">Etherscan</a></p>
+<p class="exercise"><span>Exercise</span> Record one public label, its source, what it actually supports, an alternative explanation and a confidence level.</p></div></li><li><span class="num">03</span><div><strong>Map a hypothesis</strong><p>Follow one or two hops and test whether shared infrastructure, time coincidence or dust explains the link.</p>
+
+<p class="uses"><span>Practice with</span> <a class="toollink" href="tools/arkham-intelligence.html">Arkham Intelligence</a>, <a class="toollink" href="tools/etherscan.html">Etherscan</a></p>
+<p class="exercise"><span>Exercise</span> Draw an evidence graph with observed transfers as solid edges and inferences as dashed edges. Write one falsification test.</p></div></li></ol></section><section class="path" id="monitoring-and-market-context"><header><p class="eyebrow">Intermediate · 4–8 hours</p><h2>Monitoring and market context</h2><p>Turn a watchlist into an auditable alert without treating movement as a trade.</p></header><ol class="pathsteps"><li><span class="num">01</span><div><strong>Define the signal</strong><p>Choose a token, chain, sourced address set, direction and threshold. Keep known internal movements separate from external flows.</p>
+
+<p class="uses"><span>Practice with</span> <a class="toollink" href="tools/defillama.html">DefiLlama</a>, <a class="toollink" href="tools/etherscan.html">Etherscan</a></p>
+<p class="exercise"><span>Exercise</span> Write the definition of an exchange inflow and list at least three ways the definition can be wrong.</p></div></li><li><span class="num">02</span><div><strong>Build a baseline</strong><p>Use a queryable public dataset to compare event counts and amounts over time. Check the warehouse schema and data freshness before relying on it.</p>
+
+<p class="uses"><span>Practice with</span> <a class="toollink" href="tools/dune.html">Dune</a></p>
+<p class="exercise"><span>Exercise</span> Choose a lookback window, explain why it is relevant, and compare one observed event with that baseline.</p></div></li><li><span class="num">03</span><div><strong>Draft an analyst-ready alert</strong><p>Include event links, UTC time, finality, quantity, attribution source, uncertainty and next check. Provide a way to correct alerts after reorganizations.</p>
+
+<p class="uses"><span>Practice with</span> <a class="toollink" href="tools/etherscan.html">Etherscan</a>, <a class="toollink" href="tools/dune.html">Dune</a></p>
+<p class="exercise"><span>Exercise</span> Write a five-line alert explaining why a transfer to an exchange does not prove a sale.</p></div></li></ol></section>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="assets/utxo.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

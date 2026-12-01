@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exchange inflows and outflows · The Vigilance</title>
+<meta name="description" content="Is a large transfer to an exchange likely to affect the market?">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html" aria-current="page">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Monitoring playbooks</a></nav>
+<div class="pagehead"><p class="eyebrow">Playbook</p><h1>Exchange inflows and outflows</h1><p class="lede">A transfer to an exchange-associated address is an observable event, not evidence that a sale occurred. The goal is to distinguish a customer deposit or withdrawal from exchange treasury movement and to communicate the remaining uncertainty quickly.</p></div>
+<div class="cols">
+<div class="prose">
+<section><h2>Signals worth an alert</h2><ul><li>A material transfer into a well-supported exchange deposit address relative to the asset’s normal activity.</li><li>A sustained change in net flows across a curated set of exchange-controlled addresses, after accounting for internal transfers.</li><li>A large withdrawal to a newly funded external address that subsequently participates in DeFi or custody.</li></ul></section>
+<section><h2>Set it up</h2><ol class="workflow"><li><strong>Define the asset and universe</strong><p>Select the asset, chain, minimum amount and observation window. Build a versioned list of addresses with source, label type and last review date. Keep deposit addresses separate from exchange hot and cold wallets.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/defillama.html">DefiLlama</a>, <a class="toollink" href="../tools/arkham-intelligence.html">Arkham Intelligence</a></p></li><li><strong>Watch transfers</strong><p>Create an address watchlist or query transfer data on a schedule. Deduplicate by chain, transaction hash and log index. Retain raw amounts as well as a clearly timed price used for USD conversion.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/dune.html">Dune</a>, <a class="toollink" href="../tools/etherscan.html">Etherscan</a></p></li><li><strong>Check the route</strong><p>Inspect the preceding and subsequent hops; remove movements between addresses in your known exchange set from net flows. Remember that the set is incomplete and deposit addresses may be controlled by a shared custodian.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/etherscan.html">Etherscan</a>, <a class="toollink" href="../tools/arkham-intelligence.html">Arkham Intelligence</a></p></li><li><strong>Escalate with context</strong><p>Compare with historical activity and liquidity, then report the transfer, label source, confirmation status and alternative explanations. Update or retract the alert if the transaction is reorganized or attribution changes.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/dune.html">Dune</a></p></li></ol></section>
+<section><h2>Data to use</h2><ul><li>Transaction hash, chain, UTC time, block number and confirmation status.</li><li>Token contract, raw quantity, decimals, and price source and timestamp for any USD estimate.</li><li>Source and destination labels, provenance, confidence, historical baseline and watchlist version.</li></ul></section>
+<section><h2>Common false alarms</h2><ul class="warn"><li>Exchange internal cold-to-hot rebalancing, deposit sweeps, omnibus-account movements and custody migrations.</li><li>An address may be an exchange deposit address without identifying which customer controls the deposit.</li><li>A transfer to an exchange does not show a sale, and an exchange withdrawal does not prove accumulation by a particular person.</li><li>Double-counting wrapped tokens, bridges or transfers between addresses in the same known exchange set.</li></ul></section>
+<section><h2>What a good alert says</h2><ul><li>What moved, from and to which labeled addresses, when, on which chain, and the transaction link.</li><li>Which attribution is directly sourced versus inferred, confidence and the best competing explanation.</li><li>Why the amount is unusual relative to a stated baseline; whether the transfer is finalized.</li><li>What is not known, what would change the assessment, and the next check time.</li></ul></section>
+</div>
+<aside class="xref"><section><h2>Toolbox</h2><ul class="toolbox"><li><a href="../tools/arkham-intelligence.html">Arkham Intelligence</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/defillama.html">DefiLlama</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/dune.html">Dune</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/etherscan.html">Etherscan</a> <span class="badge cost-freemium">Free tier</span></li></ul></section><section><h2>Other playbooks</h2><ul><li><a href="token-unlocks-and-treasury-transfers.html">Token unlocks and treasury transfers</a></li><li><a href="protocol-exploit-and-incident-triage.html">Protocol exploit and incident triage</a></li><li><a href="bridge-and-cross-chain-flows.html">Bridge and cross-chain flows</a></li><li><a href="bitcoin-wallet-and-utxo-investigation.html">Bitcoin wallet and UTXO investigation</a></li><li><a href="design-an-alert-that-analysts-can-trust.html">Design an alert that analysts can trust</a></li></ul></section></aside>
+</div>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ponder · The Vigilance</title>
+<meta name="description" content="Build a custom TypeScript EVM indexer that writes application-specific tables to Postgres and exposes GraphQL or SQL.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Tools</a> › <a href="index.html#cat-indexer-framework">Indexers &amp; pipelines</a></nav>
+<article class="tooldetail">
+  <header class="pagehead">
+    <p class="eyebrow">Indexers &amp; pipelines</p>
+    <h1>Ponder</h1>
+    <p class="lede">Build a custom TypeScript EVM indexer that writes application-specific tables to Postgres and exposes GraphQL or SQL.</p>
+    <p class="actions"><a class="button" href="https://ponder.sh/" rel="noopener" target="_blank">Open Ponder ↗</a></p>
+  </header>
+  <dl class="facts">
+    <div><dt>Access model</dt><dd><span class="badge cost-open-source">Open source</span><p class="muted small">Not a price quote. Check the provider for current plans and limits.</p></dd></div>
+    <div><dt>Chains</dt><dd>Ethereum, EVM-compatible networks</dd></div>
+    <div><dt>Workflow stages</dt><dd><a class="chip stage" href="../tools/index.html#stage=analyze">Analyze</a><a class="chip stage" href="../tools/index.html#stage=monitor">Monitor</a></dd></div>
+    <div><dt>Website</dt><dd><a href="https://ponder.sh/" rel="noopener" target="_blank">ponder.sh</a></dd></div>
+  </dl>
+  <div class="cols">
+    <div>
+      <section><h2>How to start</h2><ol class="steps"><li>Create a Ponder app and configure the target EVM chains, RPC URLs, contracts and start blocks.</li><li>Define the Postgres schema and indexing functions for the events or accounts you need.</li><li>Run the local development server, validate the generated GraphQL or SQL output, then self-host the indexer.</li></ol></section>
+
+      <section><h2>Limits to keep in mind</h2><p>Ponder is a framework, not a hosted dataset or attribution service, so you operate RPC access, Postgres and deployment. It is EVM-focused, and historical backfill, duplicate events and reorganizations must be handled correctly in the application.</p></section>
+      <section class="verify"><h2>Verification note</h2><p>Checked ponder.sh and the official Ponder GitHub repository on 2026-11-30; the README documents an MIT-licensed TypeScript EVM indexer with Postgres, GraphQL, SQL and self-hosting. The older /docs/getting-started path returned 404; the current linked path is /docs/get-started. Evidence: <a href="https://github.com/ponder-sh/ponder" rel="noopener" target="_blank">github.com/ponder-sh/ponder</a></p></section>
+    </div>
+    <aside class="xref"><section><h2>Other indexers &amp; pipelines</h2><p><a href="sqd.html">SQD</a></p></section></aside>
+  </div>
+</article>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

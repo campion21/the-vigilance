@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token unlocks and treasury transfers · The Vigilance</title>
+<meta name="description" content="Where are newly unlocked or treasury-controlled tokens going?">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html" aria-current="page">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Monitoring playbooks</a></nav>
+<div class="pagehead"><p class="eyebrow">Playbook</p><h1>Token unlocks and treasury transfers</h1><p class="lede">Supply events can create selling or hedging pressure, but vesting schedules, actual transfers and eventual market activity are different observations.</p></div>
+<div class="cols">
+<div class="prose">
+<section><h2>Signals worth an alert</h2><ul><li>A scheduled unlock or vesting claim that is material versus circulating supply and available liquidity.</li><li>A transfer from a source-supported treasury or vesting address to an exchange, market maker or newly active wallet.</li></ul></section>
+<section><h2>Set it up</h2><ol class="workflow"><li><strong>Verify the schedule</strong><p>Compare an event calendar with the project’s vesting contract, governance documents and announcements. Note whether the event is a claim, a vesting cliff, a transfer restriction expiry or a token issuance.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/defillama.html">DefiLlama</a>, <a class="toollink" href="../tools/etherscan.html">Etherscan</a></p></li><li><strong>Map the relevant contracts</strong><p>Identify the token contract, vesting contracts, treasury and known recipients, with a source for each. Inspect privileged roles and upgradeability where relevant.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/etherscan.html">Etherscan</a></p></li><li><strong>Set a focused watch</strong><p>Monitor claims, releases and transfers from those addresses, then trace destinations through subsequent hops; decode contract interactions instead of treating all transfers alike.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/dune.html">Dune</a>, <a class="toollink" href="../tools/arkham-intelligence.html">Arkham Intelligence</a></p></li><li><strong>Place the move in context</strong><p>Compare the amount with circulating supply, historical volume and liquidity. Report both the scheduled quantity and the amount actually transferred without assuming tokens were sold.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/defillama.html">DefiLlama</a>, <a class="toollink" href="../tools/dune.html">Dune</a></p></li></ol></section>
+<section><h2>Data to use</h2><ul><li>Primary vesting documentation and contract addresses; scheduled and actual release timestamps.</li><li>Amount unlocked, amount transferred, token decimals, destination evidence and relevant market baseline.</li></ul></section>
+<section><h2>Common false alarms</h2><ul class="warn"><li>An unlock makes tokens transferable; it does not establish that tokens were claimed, moved or sold.</li><li>Transfers to custody or market makers may support liquidity, OTC settlement or hedging rather than immediate spot selling.</li><li>Calendar estimates can differ from contracts, governance changes and actual execution.</li></ul></section>
+<section><h2>What a good alert says</h2><ul><li>What was scheduled versus what actually happened, with links to both sources.</li><li>Amount, recipient and attribution confidence; unresolved ownership or destination.</li><li>Potential market relevance expressed as a hypothesis rather than a trade recommendation.</li></ul></section>
+</div>
+<aside class="xref"><section><h2>Toolbox</h2><ul class="toolbox"><li><a href="../tools/arkham-intelligence.html">Arkham Intelligence</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/defillama.html">DefiLlama</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/dune.html">Dune</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/etherscan.html">Etherscan</a> <span class="badge cost-freemium">Free tier</span></li></ul></section><section><h2>Other playbooks</h2><ul><li><a href="exchange-inflows-and-outflows.html">Exchange inflows and outflows</a></li><li><a href="protocol-exploit-and-incident-triage.html">Protocol exploit and incident triage</a></li><li><a href="bridge-and-cross-chain-flows.html">Bridge and cross-chain flows</a></li><li><a href="bitcoin-wallet-and-utxo-investigation.html">Bitcoin wallet and UTXO investigation</a></li><li><a href="design-an-alert-that-analysts-can-trust.html">Design an alert that analysts can trust</a></li></ul></section></aside>
+</div>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

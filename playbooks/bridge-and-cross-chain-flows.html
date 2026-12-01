@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge and cross-chain flows · The Vigilance</title>
+<meta name="description" content="Did funds really move between chains, and who received them?">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html" aria-current="page">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Monitoring playbooks</a></nav>
+<div class="pagehead"><p class="eyebrow">Playbook</p><h1>Bridge and cross-chain flows</h1><p class="lede">A bridge transfer is a sequence of source-chain and destination-chain events. A shared bridge or relayer must not be treated as proof that all its users are the same entity.</p></div>
+<div class="cols">
+<div class="prose">
+<section><h2>Signals worth an alert</h2><ul><li>An unusually large or repeated transfer to a bridge deposit contract.</li><li>A destination-chain release matching a source message and subsequent movement to an exchange or protocol.</li></ul></section>
+<section><h2>Set it up</h2><ol class="workflow"><li><strong>Identify the bridge and source</strong><p>Read the source transaction and contract events, identify the bridge protocol and record the message identifier, chain, asset, amount and source transaction hash.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/etherscan.html">Etherscan</a></p></li><li><strong>Match the destination</strong><p>Use the bridge’s own explorer when available. Match message identifier and destination transaction, not timing alone. Check both chain identifiers and whether the bridged asset is canonical or wrapped.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/wormholescan.html">Wormholescan</a></p></li><li><strong>Follow onward</strong><p>Inspect the destination transaction and next hops. Attribute recipients only where there is independent evidence; a shared relayer or bridge contract is not a common owner.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/arkham-intelligence.html">Arkham Intelligence</a></p></li><li><strong>Monitor and report</strong><p>Track pending messages separately from completed transfers, handle delayed settlement or failed messages, and describe any remaining ambiguity.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/dune.html">Dune</a></p></li></ol></section>
+<section><h2>Data to use</h2><ul><li>Source and destination chain IDs, token contracts, transaction hashes, message identifier and timestamps.</li><li>Bridge version, status, fees, conversion or wrapping, and independently sourced recipient labels.</li></ul></section>
+<section><h2>Common false alarms</h2><ul class="warn"><li>Transfers to a bridge contract are deposits into shared infrastructure, not direct transfers to the protocol operator.</li><li>Relayers may serve many unrelated users; close timing and similar amounts do not prove a match.</li><li>A pending or failed source event is not necessarily a completed destination transfer.</li></ul></section>
+<section><h2>What a good alert says</h2><ul><li>The matching source and destination transactions and evidence of the match.</li><li>What is known about the destination and what cannot be attributed; settlement and finality status.</li></ul></section>
+</div>
+<aside class="xref"><section><h2>Toolbox</h2><ul class="toolbox"><li><a href="../tools/arkham-intelligence.html">Arkham Intelligence</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/dune.html">Dune</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/etherscan.html">Etherscan</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/wormholescan.html">Wormholescan</a> <span class="badge cost-free">Free</span></li></ul></section><section><h2>Other playbooks</h2><ul><li><a href="exchange-inflows-and-outflows.html">Exchange inflows and outflows</a></li><li><a href="token-unlocks-and-treasury-transfers.html">Token unlocks and treasury transfers</a></li><li><a href="protocol-exploit-and-incident-triage.html">Protocol exploit and incident triage</a></li><li><a href="bitcoin-wallet-and-utxo-investigation.html">Bitcoin wallet and UTXO investigation</a></li><li><a href="design-an-alert-that-analysts-can-trust.html">Design an alert that analysts can trust</a></li></ul></section></aside>
+</div>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

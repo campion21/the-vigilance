@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etherscan · The Vigilance</title>
+<meta name="description" content="Inspect Ethereum transactions, addresses, token transfers, verified contracts and explorer labels before escalating to deeper tracing.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Tools</a> › <a href="index.html#cat-explorer">Block explorers</a></nav>
+<article class="tooldetail">
+  <header class="pagehead">
+    <p class="eyebrow">Block explorers</p>
+    <h1>Etherscan</h1>
+    <p class="lede">Inspect Ethereum transactions, addresses, token transfers, verified contracts and explorer labels before escalating to deeper tracing.</p>
+    <p class="actions"><a class="button" href="https://etherscan.io/" rel="noopener" target="_blank">Open Etherscan ↗</a></p>
+  </header>
+  <dl class="facts">
+    <div><dt>Access model</dt><dd><span class="badge cost-freemium">Free tier</span><p class="muted small">Not a price quote. Check the provider for current plans and limits.</p></dd></div>
+    <div><dt>Chains</dt><dd>Ethereum, BNB Smart Chain, Polygon, Arbitrum, Optimism, Base, Avalanche</dd></div>
+    <div><dt>Workflow stages</dt><dd><a class="chip stage" href="../tools/index.html#stage=observe">Observe</a><a class="chip stage" href="../tools/index.html#stage=trace">Trace</a><a class="chip stage" href="../tools/index.html#stage=analyze">Analyze</a></dd></div>
+    <div><dt>Website</dt><dd><a href="https://etherscan.io/" rel="noopener" target="_blank">etherscan.io</a></dd></div>
+  </dl>
+  <div class="cols">
+    <div>
+      <section><h2>How to start</h2><ol class="steps"><li>Paste a transaction hash or address into Etherscan and record status, block, counterparties, token transfers and internal transactions.</li><li>Open the contract&#x27;s verified source and relevant logs or token approvals to explain what the transaction did.</li><li>For repeatable lookups, create an API key, select the chain ID and retain the raw response with the observation time.</li></ol></section>
+
+      <section><h2>Limits to keep in mind</h2><p>Explorer tags are attribution claims rather than proof of legal identity, and coverage, label quality and API entitlements vary by EVM chain. Internal-transaction and token views may still omit economic context, while API rate limits and paid endpoints constrain automation.</p></section>
+      <section class="verify"><h2>Verification note</h2><p>Checked the Etherscan homepage and official API docs &#x27;Welcome&#x27; and &#x27;Rate Limits&#x27; on 2026-11-30; they document explorer search, balances, transfers, contract source, labels and API coverage across 50+ EVM chains with Free and paid tiers. No price amounts recorded. Evidence: <a href="https://docs.etherscan.io/" rel="noopener" target="_blank">docs.etherscan.io/</a></p></section>
+    </div>
+    <aside class="xref"><section><h2>Used in playbooks</h2><ul><li><a href="../playbooks/exchange-inflows-and-outflows.html">Exchange inflows and outflows</a></li><li><a href="../playbooks/token-unlocks-and-treasury-transfers.html">Token unlocks and treasury transfers</a></li><li><a href="../playbooks/protocol-exploit-and-incident-triage.html">Protocol exploit and incident triage</a></li><li><a href="../playbooks/bridge-and-cross-chain-flows.html">Bridge and cross-chain flows</a></li><li><a href="../playbooks/design-an-alert-that-analysts-can-trust.html">Design an alert that analysts can trust</a></li></ul></section><section><h2>Helps apply these heuristics</h2><ul><li><a href="../methodology.html#gas-funding-relationship">Gas-funding relationship</a></li><li><a href="../methodology.html#deposit-address-reuse">Deposit-address reuse</a></li><li><a href="../methodology.html#bridge-message-correlation">Bridge message correlation</a></li><li><a href="../methodology.html#timing-and-behavioral-similarity">Timing and behavioral similarity</a></li><li><a href="../methodology.html#name-service-and-social-linkage">Name-service and social linkage</a></li></ul></section><section><h2>Appears in learning paths</h2><ul><li><a href="../learn.html#foundations-read-the-chain">Foundations: read the chain</a></li><li><a href="../learn.html#attribution-under-uncertainty">Attribution under uncertainty</a></li><li><a href="../learn.html#monitoring-and-market-context">Monitoring and market context</a></li></ul></section><section><h2>Other block explorers</h2><p><a href="blockstream-explorer.html">Blockstream Explorer</a>, <a href="solscan.html">Solscan</a></p></section></aside>
+  </div>
+</article>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

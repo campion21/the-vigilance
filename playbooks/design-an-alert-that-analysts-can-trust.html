@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design an alert that analysts can trust · The Vigilance</title>
+<meta name="description" content="How do I turn noisy chain events into a useful, maintainable alert?">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="../index.html">Home</a><a href="../start.html">Start here</a><a href="../tools/index.html">Tools</a><a href="../bitcoin.html">Bitcoin UTXO map</a><a href="../methodology.html">Methodology</a><a href="../playbooks/index.html" aria-current="page">Monitoring playbooks</a><a href="../learn.html">Learning paths</a><a href="../library.html">Library</a><a href="../matrix.html">Cross-reference</a><a href="../glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<nav class="crumbs"><a href="index.html">Monitoring playbooks</a></nav>
+<div class="pagehead"><p class="eyebrow">Playbook</p><h1>Design an alert that analysts can trust</h1><p class="lede">An alert is a hypothesis generator, not a conclusion. Reliable monitors record their inputs, account for missed events and chain reorganizations, and make uncertainty visible.</p></div>
+<div class="cols">
+<div class="prose">
+<section><h2>Signals worth an alert</h2><ul><li>A threshold breach relative to a historical baseline, not just an arbitrary large number.</li><li>A deviation from expected behavior for a defined contract or a vetted address set.</li></ul></section>
+<section><h2>Set it up</h2><ol class="workflow"><li><strong>Specify the event</strong><p>Define chain, asset contract, addresses, direction, threshold, time window, units and finality policy. Document the owners and source of the watchlist.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/etherscan.html">Etherscan</a></p></li><li><strong>Build and backfill</strong><p>Use a scheduled query or stream to capture the events. Reprocess an overlap window and deduplicate by chain, transaction hash and event position; keep raw data to audit decoding and thresholds.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/dune.html">Dune</a></p></li><li><strong>Validate delivery</strong><p>Test with known historical events and synthetic delivery failures. Measure lag, missed events and alert volume; implement retry, idempotency and an observable dead-letter or failure path.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/dune.html">Dune</a></p></li><li><strong>Handle chain state</strong><p>Flag unconfirmed events, wait for the chain-specific finality threshold, and correct or retract events removed by a reorganization. Periodically reconcile stream data with a reliable canonical source.</p><p class=uses><span>Tools</span> <a class="toollink" href="../tools/mempool-space.html">mempool.space</a>, <a class="toollink" href="../tools/etherscan.html">Etherscan</a></p></li></ol></section>
+<section><h2>Data to use</h2><ul><li>The observed event, block hash and height, transaction and log position, ingestion timestamp, canonicality and finality state.</li><li>Watchlist version, label provenance and alert rule version; any price source and timestamp.</li></ul></section>
+<section><h2>Common false alarms</h2><ul class="warn"><li>Duplicate deliveries, backfill overlap, chain reorganizations and stale labels can generate false alerts.</li><li>Native transfers, internal calls, ERC-20 events and token rebases are different data shapes and need separate treatment.</li><li>A public mempool feed is only a partial view; private transactions and provider outages create blind spots.</li></ul></section>
+<section><h2>What a good alert says</h2><ul><li>A short observed fact, confidence in attribution, units, chain, links and block status.</li><li>An operational timestamp, next step and update or correction path.</li></ul></section>
+</div>
+<aside class="xref"><section><h2>Toolbox</h2><ul class="toolbox"><li><a href="../tools/dune.html">Dune</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/etherscan.html">Etherscan</a> <span class="badge cost-freemium">Free tier</span></li><li><a href="../tools/mempool-space.html">mempool.space</a> <span class="badge cost-open-source">Open source</span></li></ul></section><section><h2>Other playbooks</h2><ul><li><a href="exchange-inflows-and-outflows.html">Exchange inflows and outflows</a></li><li><a href="token-unlocks-and-treasury-transfers.html">Token unlocks and treasury transfers</a></li><li><a href="protocol-exploit-and-incident-triage.html">Protocol exploit and incident triage</a></li><li><a href="bridge-and-cross-chain-flows.html">Bridge and cross-chain flows</a></li><li><a href="bitcoin-wallet-and-utxo-investigation.html">Bitcoin wallet and UTXO investigation</a></li></ul></section></aside>
+</div>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="../assets/utxo.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

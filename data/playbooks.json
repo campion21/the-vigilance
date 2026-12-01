@@ -1,0 +1,92 @@
+[
+  {
+    "title":"Exchange inflows and outflows",
+    "question":"Is a large transfer to an exchange likely to affect the market?",
+    "why":"A transfer to an exchange-associated address is an observable event, not evidence that a sale occurred. The goal is to distinguish a customer deposit or withdrawal from exchange treasury movement and to communicate the remaining uncertainty quickly.",
+    "signals":["A material transfer into a well-supported exchange deposit address relative to the asset’s normal activity.","A sustained change in net flows across a curated set of exchange-controlled addresses, after accounting for internal transfers.","A large withdrawal to a newly funded external address that subsequently participates in DeFi or custody."],
+    "steps":[
+      {"title":"Define the asset and universe", "body":"Select the asset, chain, minimum amount and observation window. Build a versioned list of addresses with source, label type and last review date. Keep deposit addresses separate from exchange hot and cold wallets.","tools":["DefiLlama","Arkham Intelligence"]},
+      {"title":"Watch transfers", "body":"Create an address watchlist or query transfer data on a schedule. Deduplicate by chain, transaction hash and log index. Retain raw amounts as well as a clearly timed price used for USD conversion.","tools":["Dune","Etherscan"]},
+      {"title":"Check the route", "body":"Inspect the preceding and subsequent hops; remove movements between addresses in your known exchange set from net flows. Remember that the set is incomplete and deposit addresses may be controlled by a shared custodian.","tools":["Etherscan","Arkham Intelligence"]},
+      {"title":"Escalate with context", "body":"Compare with historical activity and liquidity, then report the transfer, label source, confirmation status and alternative explanations. Update or retract the alert if the transaction is reorganized or attribution changes.","tools":["Dune"]}
+    ],
+    "data":["Transaction hash, chain, UTC time, block number and confirmation status.","Token contract, raw quantity, decimals, and price source and timestamp for any USD estimate.","Source and destination labels, provenance, confidence, historical baseline and watchlist version."],
+    "false_positives":["Exchange internal cold-to-hot rebalancing, deposit sweeps, omnibus-account movements and custody migrations.","An address may be an exchange deposit address without identifying which customer controls the deposit.","A transfer to an exchange does not show a sale, and an exchange withdrawal does not prove accumulation by a particular person.","Double-counting wrapped tokens, bridges or transfers between addresses in the same known exchange set."],
+    "report":["What moved, from and to which labeled addresses, when, on which chain, and the transaction link.","Which attribution is directly sourced versus inferred, confidence and the best competing explanation.","Why the amount is unusual relative to a stated baseline; whether the transfer is finalized.","What is not known, what would change the assessment, and the next check time."]
+  },
+  {
+    "title":"Token unlocks and treasury transfers",
+    "question":"Where are newly unlocked or treasury-controlled tokens going?",
+    "why":"Supply events can create selling or hedging pressure, but vesting schedules, actual transfers and eventual market activity are different observations.",
+    "signals":["A scheduled unlock or vesting claim that is material versus circulating supply and available liquidity.","A transfer from a source-supported treasury or vesting address to an exchange, market maker or newly active wallet."],
+    "steps":[
+      {"title":"Verify the schedule", "body":"Compare an event calendar with the project’s vesting contract, governance documents and announcements. Note whether the event is a claim, a vesting cliff, a transfer restriction expiry or a token issuance.","tools":["DefiLlama","Etherscan"]},
+      {"title":"Map the relevant contracts", "body":"Identify the token contract, vesting contracts, treasury and known recipients, with a source for each. Inspect privileged roles and upgradeability where relevant.","tools":["Etherscan"]},
+      {"title":"Set a focused watch", "body":"Monitor claims, releases and transfers from those addresses, then trace destinations through subsequent hops; decode contract interactions instead of treating all transfers alike.","tools":["Dune","Arkham Intelligence"]},
+      {"title":"Place the move in context", "body":"Compare the amount with circulating supply, historical volume and liquidity. Report both the scheduled quantity and the amount actually transferred without assuming tokens were sold.","tools":["DefiLlama","Dune"]}
+    ],
+    "data":["Primary vesting documentation and contract addresses; scheduled and actual release timestamps.","Amount unlocked, amount transferred, token decimals, destination evidence and relevant market baseline."],
+    "false_positives":["An unlock makes tokens transferable; it does not establish that tokens were claimed, moved or sold.","Transfers to custody or market makers may support liquidity, OTC settlement or hedging rather than immediate spot selling.","Calendar estimates can differ from contracts, governance changes and actual execution."],
+    "report":["What was scheduled versus what actually happened, with links to both sources.","Amount, recipient and attribution confidence; unresolved ownership or destination.","Potential market relevance expressed as a hypothesis rather than a trade recommendation."]
+  },
+  {
+    "title":"Protocol exploit and incident triage",
+    "question":"Is an abnormal transaction a real exploit, and where did value go?",
+    "why":"Fast incident analysis starts with verified transactions and protocol context. A public alert may be incomplete or wrong; avoid identifying a person or declaring a loss before the facts support it.",
+    "signals":["Unexpected asset outflows or a sudden change in contract balances beyond a known baseline.","A credible alert about a suspicious call sequence, privilege change, oracle anomaly or bridge imbalance."],
+    "steps":[
+      {"title":"Verify the transaction", "body":"Open the transaction in an explorer, check its status, timestamp, block, token and contract addresses. Verify whether the chain has finalized it; beware of spoofed accounts and fake token symbols.","tools":["Etherscan"]},
+      {"title":"Decode and trace", "body":"Use a transaction debugger to inspect call frames, balance changes and events; trace outward through routers, bridges and other contracts. Do not equate the first recipient with the ultimate beneficiary.","tools":["Phalcon Explorer","Etherscan"]},
+      {"title":"Cross-check public reporting", "body":"Compare the protocol’s official communications with incident databases and independent analyses. Preserve links and timestamps and distinguish confirmed losses from gross transfers.","tools":["DefiLlama"]},
+      {"title":"Escalate safely", "body":"For an active incident, use the protocol’s published security contact or a vetted response channel. Do not test against a live system or publish sensitive exploit details prematurely.","tools":["SEAL 911"]}
+    ],
+    "data":["Transaction and contract links, execution status, value changes and block finality.","Official protocol updates, incident reports, and a timestamped evidence log."],
+    "false_positives":["Liquidations, migrations, white-hat rescues, scheduled treasury operations and flash loans are not inherently exploits.","A token transfer is not necessarily a realized economic loss; prices and protocol liabilities may change.","Bridge relayers, routers, and contract wallets can be intermediaries, not attackers."],
+    "report":["Affected protocol and chain, what is verified, estimated loss method, timestamp and links.","Uncertainty, competing explanations, response status, and a safe next action."]
+  },
+  {
+    "title":"Bridge and cross-chain flows",
+    "question":"Did funds really move between chains, and who received them?",
+    "why":"A bridge transfer is a sequence of source-chain and destination-chain events. A shared bridge or relayer must not be treated as proof that all its users are the same entity.",
+    "signals":["An unusually large or repeated transfer to a bridge deposit contract.","A destination-chain release matching a source message and subsequent movement to an exchange or protocol."],
+    "steps":[
+      {"title":"Identify the bridge and source", "body":"Read the source transaction and contract events, identify the bridge protocol and record the message identifier, chain, asset, amount and source transaction hash.","tools":["Etherscan"]},
+      {"title":"Match the destination", "body":"Use the bridge’s own explorer when available. Match message identifier and destination transaction, not timing alone. Check both chain identifiers and whether the bridged asset is canonical or wrapped.","tools":["Wormholescan"]},
+      {"title":"Follow onward", "body":"Inspect the destination transaction and next hops. Attribute recipients only where there is independent evidence; a shared relayer or bridge contract is not a common owner.","tools":["Arkham Intelligence"]},
+      {"title":"Monitor and report", "body":"Track pending messages separately from completed transfers, handle delayed settlement or failed messages, and describe any remaining ambiguity.","tools":["Dune"]}
+    ],
+    "data":["Source and destination chain IDs, token contracts, transaction hashes, message identifier and timestamps.","Bridge version, status, fees, conversion or wrapping, and independently sourced recipient labels."],
+    "false_positives":["Transfers to a bridge contract are deposits into shared infrastructure, not direct transfers to the protocol operator.","Relayers may serve many unrelated users; close timing and similar amounts do not prove a match.","A pending or failed source event is not necessarily a completed destination transfer."],
+    "report":["The matching source and destination transactions and evidence of the match.","What is known about the destination and what cannot be attributed; settlement and finality status."]
+  },
+  {
+    "title":"Bitcoin wallet and UTXO investigation",
+    "question":"What can a Bitcoin transaction tell us about a wallet or entity?",
+    "why":"Bitcoin records transaction outputs, not account balances. A cluster can contain multiple addresses, and an address can appear in multiple outputs; neither is automatically a person or a single economic actor.",
+    "signals":["A large spend of previously dormant outputs, especially from a source-supported treasury or custodian address.","A sequence of transaction outputs consistent with consolidation, change or a peel chain."],
+    "steps":[
+      {"title":"Read the transaction", "body":"Inspect each input’s previous output and each output’s value and script type. Record the transaction ID, block height, confirmation status and amounts in satoshis.","tools":["mempool.space"]},
+      {"title":"Explore cautiously", "body":"Trace selected outputs onward and evaluate common-input and change heuristics; check for CoinJoin, PayJoin, exchange batching and collaborative transactions before clustering.","tools":["mempool.space","Blockstream Explorer"]},
+      {"title":"Corroborate labels", "body":"Check whether a source directly names an address and record when and how it was published. A single tag, address balance or repeated round amount is not proof of a named owner.","tools":["Arkham Intelligence"]},
+      {"title":"Set a watch", "body":"For known addresses or transaction outputs, monitor for spending and subsequent confirmations; label mempool events as unconfirmed and revisit after blocks or a reorganization.","tools":["mempool.space"]}
+    ],
+    "data":["Outpoint (transaction ID and output index), value in satoshis, script type, creating block and spending transaction if any.","Evidence for each cluster link and entity label; observation time and confidence."],
+    "false_positives":["CoinJoin and PayJoin can invalidate common-input ownership; batched payouts and exchange consolidation complicate change inference.","Dusting creates unsolicited links; the largest output is not necessarily a payment or change.","Not every script has a conventional address and one address can hold multiple UTXOs."],
+    "report":["The outpoints observed, their value and status, and links to transactions.","Which links are observations, which are heuristics, and which entity labels have primary evidence."]
+  },
+  {
+    "title":"Design an alert that analysts can trust",
+    "question":"How do I turn noisy chain events into a useful, maintainable alert?",
+    "why":"An alert is a hypothesis generator, not a conclusion. Reliable monitors record their inputs, account for missed events and chain reorganizations, and make uncertainty visible.",
+    "signals":["A threshold breach relative to a historical baseline, not just an arbitrary large number.","A deviation from expected behavior for a defined contract or a vetted address set."],
+    "steps":[
+      {"title":"Specify the event", "body":"Define chain, asset contract, addresses, direction, threshold, time window, units and finality policy. Document the owners and source of the watchlist.","tools":["Etherscan"]},
+      {"title":"Build and backfill", "body":"Use a scheduled query or stream to capture the events. Reprocess an overlap window and deduplicate by chain, transaction hash and event position; keep raw data to audit decoding and thresholds.","tools":["Dune"]},
+      {"title":"Validate delivery", "body":"Test with known historical events and synthetic delivery failures. Measure lag, missed events and alert volume; implement retry, idempotency and an observable dead-letter or failure path.","tools":["Dune"]},
+      {"title":"Handle chain state", "body":"Flag unconfirmed events, wait for the chain-specific finality threshold, and correct or retract events removed by a reorganization. Periodically reconcile stream data with a reliable canonical source.","tools":["mempool.space","Etherscan"]}
+    ],
+    "data":["The observed event, block hash and height, transaction and log position, ingestion timestamp, canonicality and finality state.","Watchlist version, label provenance and alert rule version; any price source and timestamp."],
+    "false_positives":["Duplicate deliveries, backfill overlap, chain reorganizations and stale labels can generate false alerts.","Native transfers, internal calls, ERC-20 events and token rebases are different data shapes and need separate treatment.","A public mempool feed is only a partial view; private transactions and provider outages create blind spots."],
+    "report":["A short observed fact, confidence in attribution, units, chain, links and block status.","An operational timestamp, next step and update or correction path."]
+  }
+]

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology · The Vigilance</title>
+<meta name="description" content="How on-chain attribution heuristics work, where they fail, and how to grade confidence.">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="index.html">Home</a><a href="start.html">Start here</a><a href="tools/index.html">Tools</a><a href="bitcoin.html">Bitcoin UTXO map</a><a href="methodology.html" aria-current="page">Methodology</a><a href="playbooks/index.html">Monitoring playbooks</a><a href="learn.html">Learning paths</a><a href="library.html">Library</a><a href="matrix.html">Cross-reference</a><a href="glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<div class="pagehead">
+  <p class="eyebrow">Methodology</p>
+  <h1>How attribution actually works</h1>
+  <p class="lede">Attribution means drawing conclusions from incomplete evidence. A blockchain records exactly which addresses moved value, but not who controls them. Each link from an address to a cluster, or from a cluster to an entity, is an inference with a failure rate. This page explains the main inference rules, where they break, and how to communicate certainty honestly.</p>
+</div>
+<div class="withtoc">
+<nav class="toc" aria-label="On this page"><strong>On this page</strong>
+<a href="#principles">Principles</a><a href="#workflow">Investigation workflow</a><a href="#confidence">Confidence scale</a><a href="#heuristics">Heuristics</a><a href="#utxo">· UTXO</a><a href="#account">· Account / EVM</a><a href="#both">· Any chain</a><a href="#writeup">Write-up template</a></nav>
+<div class="prose">
+<section id="principles"><h2>Principles</h2><ol class="principles"><li><strong>Separate observation from inference.</strong> Record what the chain shows (address A sent value to address B in transaction T), then record your inference separately (B is likely a deposit address for Service X). Readers and future you should always be able to tell which is which.</li><li><strong>Every heuristic has a known failure mode.</strong> Common-input ownership breaks on CoinJoin and PayJoin. Gas-funding links break on faucets, exchanges and relayers. Name the trap you checked for, not just the heuristic you applied.</li><li><strong>Seek independent corroboration.</strong> Two weak signals from different mechanisms, such as timing plus a reused deposit address, are worth more than three signals that share one assumption. Ask whether your evidence is truly independent.</li><li><strong>Labels are claims, not facts.</strong> A vendor label is someone else&#x27;s inference, often without its method shown. Prefer labels you can trace to a primary source: an exchange&#x27;s proof-of-reserves list, a court filing, an OFAC notice, or an entity&#x27;s own disclosure. Check vendor labels against each other.</li><li><strong>Try to disprove your hypothesis.</strong> Before you publish, list what would prove you wrong and go look for it. If the wallet you think belongs to a fund also interacts with a retail-only dapp, that is worth explaining.</li><li><strong>State confidence explicitly.</strong> Use a fixed scale (below) and the matching language. &quot;Linked to&quot; and &quot;controlled by&quot; mean different things; a market-moving alert should never blur them.</li><li><strong>Speed and accuracy are both requirements.</strong> In monitoring, a fast alert with stated uncertainty beats a slow certain one, and a confident wrong alert is worse than either. Send early with the confidence level, then update as evidence arrives.</li></ol></section>
+<section id="workflow"><h2>Investigation workflow</h2><ol class="workflow"><li><strong>Frame the question</strong><p>Write down what you need to know and why: &quot;Is this 40,000 ETH outflow a sale, an internal rebalance, or a custody change?&quot; The question decides how much certainty you need.</p></li><li><strong>Observe the seed</strong><p>Open the address or transaction in a native explorer (<a class="toollink" href="tools/etherscan.html">Etherscan</a>, <a class="toollink" href="tools/mempool-space.html">mempool.space</a>, <a class="toollink" href="tools/solscan.html">Solscan</a>). Read the actual transfers, internal calls and logs, not just the summary line. For complex EVM transactions, use a debugger such as <a class="toollink" href="tools/phalcon-explorer.html">Phalcon Explorer</a>.</p></li><li><strong>Expand the neighbourhood</strong><p>Go one or two hops in each direction. Note counterparties, funding sources, timing, amounts, and contracts touched. A graph tool (<a class="toollink" href="tools/breadcrumbs.html">Breadcrumbs</a>, <a class="toollink" href="tools/metasleuth.html">MetaSleuth</a>, <a class="toollink" href="tools/arkham-intelligence.html">Arkham Intelligence</a>) keeps this organised.</p></li><li><strong>Apply heuristics and gather labels</strong><p>Cluster with the heuristics below, then check labels from several sources: an explorer tag, an entity platform, an open dataset, a proof-of-reserves list. Record where each label came from.</p></li><li><strong>Corroborate off-chain</strong><p>Look for the entity&#x27;s own statements, filings, governance posts, ENS or social links, and news coverage that matches the timing. Primary documents beat aggregator claims.</p></li><li><strong>Grade and stress-test</strong><p>Assign a confidence level. List the specific false positives you ruled out and the ones you could not. If you cannot rule out a common alternative explanation, lower your confidence.</p></li><li><strong>Report and monitor</strong><p>Write it up with the template below. If the entity matters, add its addresses to a watchlist so the next move becomes an alert instead of a new investigation.</p></li></ol></section>
+<section id="confidence"><h2>Confidence scale</h2><p>A shared scale makes alerts comparable and keeps inferred links from being reported as facts. Choose the highest level your weakest critical link supports.</p>
+<div class="tablewrap"><table class="conf"><thead><tr><th>Level</th><th>What it means</th><th>Typical evidence</th><th>How to phrase it</th></tr></thead><tbody><tr><th scope="row"><span class="lvl lvl-0">Directly supported</span></th><td>A reliable primary source supports the specific attribution and time period; describe the source rather than implying infallible proof.</td><td>The entity publicly identifies the address, or a relevant official filing names it. A signature proves control of a key at signing, not a legal identity on its own.</td><td>&quot;identified by the entity as&quot;, &quot;listed by the authority as&quot;</td></tr><tr><th scope="row"><span class="lvl lvl-1">Probable</span></th><td>Several independent strong signals agree and you ruled out the common alternatives.</td><td>Repeated deposits into a known exchange deposit cluster plus matching timing with a public announcement.</td><td>&quot;very likely&quot;, &quot;we assess with high confidence&quot;</td></tr><tr><th scope="row"><span class="lvl lvl-2">Possible</span></th><td>One strong signal or several weak ones; plausible alternatives remain.</td><td>Funded by the same gas source as a known wallet; behavioural similarity; a single vendor label.</td><td>&quot;may be linked to&quot;, &quot;consistent with&quot;</td></tr><tr><th scope="row"><span class="lvl lvl-3">Speculative</span></th><td>A lead worth investigating, not a finding.</td><td>Timing coincidence, round-number amounts, unverified social-media claims.</td><td>&quot;unconfirmed&quot;, &quot;lead only&quot;; do not alert as fact</td></tr></tbody></table></div></section>
+<section id="heuristics"><h2>Heuristics</h2><p>These are the main rules practitioners and researchers use to link addresses. Each one shows how strong the signal usually is, the conditions that cause false positives, and the tools that help apply it. Strength ratings are general guidance; the context of a specific case can raise or lower them.</p>
+<h3 class="subhead" id="utxo">Bitcoin and other UTXO chains</h3><article class="heuristic" id="common-input-ownership">
+  <header><h3>Common-input ownership</h3><span class="badge model">UTXO</span> <span class="badge strength-moderate">Moderate signal</span></header>
+  <p>Inputs spent together in a Bitcoin transaction are often assumed to share a controller. Treat the resulting address group as a hypothesis, not a wallet or legal identity, and record the transaction that supports each edge.</p>
+  <h4>False positives</h4><ul><li>CoinJoin and PayJoin deliberately combine inputs from different participants.</li><li>Collaborative custody, batched payments and shared services can also produce multi-party transactions.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/mempool-space.html">mempool.space</a>, <a class="toollink" href="tools/blockstream-explorer.html">Blockstream Explorer</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#graphsense-tagpack-format">GraphSense TagPack format</a> · <a href="library.html#payjoin-bip-78">PayJoin BIP-78</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks" rel="noopener" target="_blank">github.com/graphsense/graphsense-tagpacks/wiki/G</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0078.mediawiki" rel="noopener" target="_blank">github.com/bitcoin/bips/blob/master/bip-0078.med</a></p>
+</article><article class="heuristic" id="change-output-detection">
+  <header><h3>Change-output detection</h3><span class="badge model">UTXO</span> <span class="badge strength-weak">Weak signal</span></header>
+  <p>A transaction output that returns excess value to the spender may be change. Script type, wallet fingerprint and subsequent spending can support a guess, but no output is marked as change by consensus.</p>
+  <h4>False positives</h4><ul><li>The largest output is not necessarily change; a payment can be larger than the change.</li><li>Batched payouts, exchange withdrawals and multiple recipients can resemble wallet change behavior.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/mempool-space.html">mempool.space</a>, <a class="toollink" href="tools/blockstream-explorer.html">Blockstream Explorer</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#bitcoin-core-transaction-documentation">Bitcoin Core transaction documentation</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://developer.bitcoin.org/devguide/transactions.html" rel="noopener" target="_blank">developer.bitcoin.org/devguide/transactions.html</a></p>
+</article><article class="heuristic" id="address-reuse-and-peel-chains">
+  <header><h3>Address reuse and peel chains</h3><span class="badge model">UTXO</span> <span class="badge strength-moderate">Moderate signal</span></header>
+  <p>Repeated use of an address, or a sequence that spends a large output and carries a remainder forward, can support a behavioral link. State the observed sequence and look for alternative transaction builders.</p>
+  <h4>False positives</h4><ul><li>A custodian can reuse addresses for unrelated customers.</li><li>Payment processors and automated services can create peel-like sequences without a single beneficial owner.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/mempool-space.html">mempool.space</a>, <a class="toollink" href="tools/blockstream-explorer.html">Blockstream Explorer</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#graphsense-tagpack-format">GraphSense TagPack format</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks" rel="noopener" target="_blank">github.com/graphsense/graphsense-tagpacks/wiki/G</a></p>
+</article><article class="heuristic" id="collaborative-transaction-exclusion">
+  <header><h3>Collaborative-transaction exclusion</h3><span class="badge model">UTXO</span> <span class="badge strength-strong">Strong signal</span></header>
+  <p>Before applying ownership heuristics, check whether the transaction structure is consistent with CoinJoin, PayJoin or another collaborative construction. An identified counterexample should reduce or block the inferred common-owner edge.</p>
+  <h4>False positives</h4><ul><li>A structure that resembles CoinJoin is not automatically one; absence of obvious markers does not prove ordinary single-party spending.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/mempool-space.html">mempool.space</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#payjoin-bip-78">PayJoin BIP-78</a> · <a href="library.html#graphsense-tagpack-format">GraphSense TagPack format</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://github.com/bitcoin/bips/blob/master/bip-0078.mediawiki" rel="noopener" target="_blank">github.com/bitcoin/bips/blob/master/bip-0078.med</a> · <a href="https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks" rel="noopener" target="_blank">github.com/graphsense/graphsense-tagpacks/wiki/G</a></p>
+</article>
+<h3 class="subhead" id="account">Account-based chains (Ethereum, L2s, Solana, Tron)</h3><article class="heuristic" id="gas-funding-relationship">
+  <header><h3>Gas-funding relationship</h3><span class="badge model">Account / EVM</span> <span class="badge strength-weak">Weak signal</span></header>
+  <p>An account funded with native currency by another account may have an operational relationship. Record the funding transaction and direction, but keep the funding link separate from an ownership claim.</p>
+  <h4>False positives</h4><ul><li>Exchanges, faucets, relayers and account-abstraction paymasters can fund many unrelated accounts.</li><li>A shared funder does not establish a shared signer, beneficiary or legal identity.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/etherscan.html">Etherscan</a>, <a class="toollink" href="tools/phalcon-explorer.html">Phalcon Explorer</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#ethereum-transaction-documentation">Ethereum transaction documentation</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://ethereum.org/en/developers/docs/transactions/" rel="noopener" target="_blank">ethereum.org/en/developers/docs/transactions/</a></p>
+</article><article class="heuristic" id="deposit-address-reuse">
+  <header><h3>Deposit-address reuse</h3><span class="badge model">Account / EVM</span> <span class="badge strength-moderate">Moderate signal</span></header>
+  <p>Repeated deposits to a service-associated address, followed by sweeps, can support a service relationship. The address may be service-controlled while each sender is a different customer.</p>
+  <h4>False positives</h4><ul><li>A merchant or custodian may reuse one deposit address for many unrelated senders.</li><li>A label can be stale, wrong, or describe a different role such as hot wallet, reserve wallet or settlement address.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/etherscan.html">Etherscan</a>, <a class="toollink" href="tools/arkham-intelligence.html">Arkham Intelligence</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#graphsense-tagpack-format">GraphSense TagPack format</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks" rel="noopener" target="_blank">github.com/graphsense/graphsense-tagpacks/wiki/G</a></p>
+</article><article class="heuristic" id="name-service-and-social-linkage">
+  <header><h3>Name-service and social linkage</h3><span class="badge model">Account / EVM</span> <span class="badge strength-weak">Weak signal</span></header>
+  <p>A name-service record or a public profile that names an address is evidence of an association. Check who controls the record, when it was set and whether the entity itself published it.</p>
+  <h4>False positives</h4><ul><li>Records expire, change owners, or can be set by someone other than the named party.</li><li>A social profile assertion is not proof of key control or legal identity.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/etherscan.html">Etherscan</a>, <a class="toollink" href="tools/arkham-intelligence.html">Arkham Intelligence</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#ethereum-name-service-documentation">Ethereum name service documentation</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://docs.ens.docs.ethereum.org/" rel="noopener" target="_blank">docs.ens.docs.ethereum.org/</a></p>
+</article>
+<h3 class="subhead" id="both">Any chain</h3><article class="heuristic" id="exchange-flow-interpretation">
+  <header><h3>Exchange-flow interpretation</h3><span class="badge model">Any chain</span> <span class="badge strength-weak">Weak signal</span></header>
+  <p>A transfer to an exchange-associated address is an observed flow. Interpreting it as a sale, a customer deposit, treasury rebalancing or accumulation requires separate evidence and a defined, versioned address set.</p>
+  <h4>False positives</h4><ul><li>Internal hot/cold movements and deposit sweeps can dominate apparent net flows.</li><li>A deposit does not prove a sale; a withdrawal does not identify the eventual beneficial owner.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/arkham-intelligence.html">Arkham Intelligence</a>, <a class="toollink" href="tools/dune.html">Dune</a>, <a class="toollink" href="tools/defillama.html">DefiLlama</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#graphsense-tagpack-format">GraphSense TagPack format</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks" rel="noopener" target="_blank">github.com/graphsense/graphsense-tagpacks/wiki/G</a></p>
+</article><article class="heuristic" id="bridge-message-correlation">
+  <header><h3>Bridge message correlation</h3><span class="badge model">Any chain</span> <span class="badge strength-moderate">Moderate signal</span></header>
+  <p>Match source and destination events using the bridge&#x27;s message identifier, chain IDs and asset details. Timing or amount similarity alone is weaker than a protocol-level match.</p>
+  <h4>False positives</h4><ul><li>Relayers and bridge contracts serve many unrelated users.</li><li>Pending, failed, refunded or wrapped/burned flows can look like completed transfers.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/wormholescan.html">Wormholescan</a>, <a class="toollink" href="tools/etherscan.html">Etherscan</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#wormhole-documentation">Wormhole documentation</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://docs.wormhole.com/" rel="noopener" target="_blank">docs.wormhole.com/</a></p>
+</article><article class="heuristic" id="timing-and-behavioral-similarity">
+  <header><h3>Timing and behavioral similarity</h3><span class="badge model">Any chain</span> <span class="badge strength-weak">Weak signal</span></header>
+  <p>Similar timing, amounts, contract interactions or funding patterns can generate leads. Use them to choose what to inspect next, not as standalone attribution.</p>
+  <h4>False positives</h4><ul><li>Coincidence is common in high-volume markets.</li><li>Bots and services can imitate behavior, and shared infrastructure creates apparent similarity.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/etherscan.html">Etherscan</a>, <a class="toollink" href="tools/dune.html">Dune</a>, <a class="toollink" href="tools/arkham-intelligence.html">Arkham Intelligence</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#ethereum-transaction-documentation">Ethereum transaction documentation</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://ethereum.org/en/developers/docs/transactions/" rel="noopener" target="_blank">ethereum.org/en/developers/docs/transactions/</a></p>
+</article><article class="heuristic" id="exact-sanctions-list-match">
+  <header><h3>Exact sanctions-list match</h3><span class="badge model">Any chain</span> <span class="badge strength-strong">Strong signal</span></header>
+  <p>An exact address match in a current official digital-currency listing supports the statement that the authority listed that address in that dataset version. It does not identify every controller or prove beneficial ownership.</p>
+  <h4>False positives</h4><ul><li>Old snapshots can be stale; similar strings can belong to different networks.</li><li>A listing is an authority&#x27;s action, not a complete ownership map or a finding about an unrelated address.</li></ul>
+  <p class="uses"><span>Apply with</span> <a class="toollink" href="tools/ofac-sanctions-list-service.html">OFAC Sanctions List Service</a></p>
+  <p class="srcs"><span>Library</span> <a href="library.html#ofac-sdn-data-formats">OFAC SDN data formats</a> · <a href="library.html#graphsense-tagpack-format">GraphSense TagPack format</a></p>
+  <p class="srcs"><span>Primary links</span> <a href="https://ofac.treasury.gov/specially-designated-nationals-list-data-formats-data-schemas" rel="noopener" target="_blank">ofac.treasury.gov/specially-designated-nationals</a> · <a href="https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks" rel="noopener" target="_blank">github.com/graphsense/graphsense-tagpacks/wiki/G</a></p>
+</article>
+</section>
+<section id="writeup"><h2>Write-up template</h2><p>Use this structure for any attribution note or alert. The section on what the evidence does not show matters most; it is what makes a finding credible.</p><pre class="template">TITLE: one line, with confidence level, e.g. [PROBABLE] Exchange X cold wallet moves 25k ETH to hot wallet
+
+BOTTOM LINE (2 sentences)
+  What happened, who is likely behind it, and why it matters.
+
+OBSERVED (facts on-chain, with links)
+  - tx hashes / addresses / block heights / amounts / timestamps (UTC)
+
+ATTRIBUTION (inference, each link graded)
+  - Address A -&gt; Entity X   [Directly supported]  source: current, attributable entity disclosure (link)
+  - Address B -&gt; cluster A  [Probable]   heuristic: deposit-address reuse; 14 sweeps since 2024
+
+ALTERNATIVES CONSIDERED
+  - Internal rebalance? ... ruled out because ...
+  - OTC / custody migration? ... cannot rule out because ...
+
+WHAT THIS DOES NOT SHOW
+  - e.g. that the funds were sold; only that they reached an exchange-controlled address
+
+WHAT WOULD CHANGE THE CALL
+  - e.g. funds returning to cold storage within 24h; an official statement
+
+NEXT / MONITORING
+  - addresses added to watchlist, thresholds set, follow-up time</pre></section>
+</div></div>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="assets/utxo.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

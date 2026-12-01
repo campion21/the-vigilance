@@ -1,41 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>The Vigilance</title>
-<style>
-:root { color-scheme: dark; --bg:#0f0f12; --fg:#e4e4e4; --accent:#7aa2f7; --muted:#565f89; --card:#1a1b26; --border:#2e314a }
-* { margin:0; box-sizing:border-box }
-body { font:1rem/1.6 system-ui; background:var(--bg); color:var(--fg); padding:2rem; max-width:840px; margin:auto }
-h1 { font-size:1.6rem; margin-bottom:.25rem }
-.sub { color:var(--muted); margin-bottom:2rem }
-.project { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; margin-bottom:1.5rem }
-.project h2 { font-size:1.2rem }
-.meta { font-size:.85rem; color:var(--muted); margin:.5rem 0 }
-.meta span { background:var(--accent); color:var(--bg); padding:2px 8px; border-radius:4px; margin-right:6px; font-weight:600 }
-ul { padding-left:1.2rem; margin-top:.5rem }
-a { color:var(--accent) }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field guide to on-chain attribution &amp; monitoring · The Vigilance</title>
+<meta name="description" content="A cross-referenced field guide to on-chain attribution and monitoring: tools, methods, playbooks and sources.">
+<link rel="stylesheet" href="assets/style.css">
+
 </head>
 <body>
-<h1>🛠 The Vigilance</h1>
-<div class="sub">Agent-authored, human-reviewed — shareable with employers</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">◉</span> The Vigilance</a>
+  <span class="strap">Field guide to on-chain attribution &amp; monitoring</span>
+  <nav id="sitenav" class="sitenav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="start.html">Start here</a><a href="tools/index.html">Tools</a><a href="bitcoin.html">Bitcoin UTXO map</a><a href="methodology.html">Methodology</a><a href="playbooks/index.html">Monitoring playbooks</a><a href="learn.html">Learning paths</a><a href="library.html">Library</a><a href="matrix.html">Cross-reference</a><a href="glossary.html">Glossary</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <p class="eyebrow">An open field guide</p>
+  <h1>Who is behind a wallet, and what are they about to do?</h1>
+  <p class="lede">On-chain attribution connects addresses to people, companies and protocols through evidence and inference. Monitoring watches those addresses and entities for changes. This guide gathers 33 tools, 29 library sources and 11 attribution heuristics, then connects them through methods, playbooks and learning paths.</p>
+  <p class="actions"><a class="button" href="start.html">Start here</a> <a class="button ghost" href="tools/index.html">Browse all tools</a></p>
+</section>
 
-<div class="project">
-<h2>On-Chain Tracing & Attribution <a href="https://github.com/campion21/the-vigilance/tree/master/projects/onchain-tracing">→</a></h2>
-<div class="meta">
-<span>EVM</span><span>BTC</span><span>OSINT</span>
-<span>DeFi</span><span>MEV</span><span>Tracing</span>
-</div>
-<p>A living catalogue of free and freemium tools for blockchain transaction tracing, address clustering, entity attribution, and smart contract safety. Curated for investigators, auditors, and researchers.</p>
-<ul>
-<li>25+ tools across 7 categories: explorers, EVM analysis, Bitcoin tracing, OSINT, visualization, contract safety, mempool monitoring</li>
-<li>Covers both closed-source platforms (Arkham, Tenderly) and open-source alternatives (GraphSense, Forta)</li>
-<li>Addresses the full investigation lifecycle: from initial transaction lookup to entity deanonymization to incident response</li>
-<li>Includes attack-vector cross-references (flash loans, sandwich attacks, honeypots, approval exploits)</li>
-</ul>
-</div>
+<section class="band utxocallout">
+  <div>
+    <p class="eyebrow">Bitcoin · historical + on-request data</p>
+    <h2>Explore the UTXO map</h2>
+    <p>See a pinned distribution of individual unspent outputs from block 892385 (2025-04-14), distinguish outputs from address balances and entity holdings, and look up eight source-identified address tags offline. A separate, deliberately requested Bitview feed summarizes creation heights—not denominations—and never supplies ownership labels.</p>
+  </div>
+  <p class="actions"><a class="button" href="bitcoin.html">Open the UTXO map</a> <a class="button ghost" href="bitcoin.html#attribution">Check an address tag</a></p>
+</section>
 
+<section class="band">
+  <h2>The investigation loop</h2>
+  <p class="sectionlede">Most work moves through six stages. Each stage links to the tools filtered for it.</p>
+  <ol class="loop"><li><a href="tools/index.html#stage=observe"><span class="num">01</span><strong>Observe</strong><span>Look up an address or transaction and read what actually happened.</span><em>21 tools</em></a></li><li><a href="tools/index.html#stage=trace"><span class="num">02</span><strong>Trace</strong><span>Follow value hop-by-hop, across contracts, chains and bridges.</span><em>18 tools</em></a></li><li><a href="tools/index.html#stage=attribute"><span class="num">03</span><strong>Attribute</strong><span>Connect addresses to each other and to real-world entities.</span><em>7 tools</em></a></li><li><a href="tools/index.html#stage=validate"><span class="num">04</span><strong>Validate</strong><span>Corroborate links, score confidence, rule out false positives.</span><em>12 tools</em></a></li><li><a href="tools/index.html#stage=monitor"><span class="num">05</span><strong>Monitor</strong><span>Watch addresses, entities and protocols for changes in real time.</span><em>22 tools</em></a></li><li><a href="tools/index.html#stage=analyze"><span class="num">06</span><strong>Analyze</strong><span>Query chains at scale with SQL, APIs and code.</span><em>26 tools</em></a></li></ol>
+</section>
+
+<section class="band split">
+  <div>
+    <h2>Methodology first</h2>
+    <p>Tools only show data. Attribution is a judgment. The <a href="methodology.html">methodology</a> page explains how the main heuristics work, where they break, and how to grade confidence so a link the graph proves stays separate from one you inferred.</p>
+    <ul class="ticks">
+      <li><a href="methodology.html#confidence">A four-level confidence scale</a></li>
+      <li><a href="methodology.html#heuristics">11 heuristics with known false positives</a></li>
+      <li><a href="methodology.html#writeup">A write-up template that states what the evidence does not prove</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Pick a path</h2>
+    <ul class="pathlist"><li><a href="learn.html#foundations-read-the-chain"><strong>Foundations: read the chain</strong><span>Learn the transaction models before trying to name an entity.</span></a></li><li><a href="learn.html#attribution-under-uncertainty"><strong>Attribution under uncertainty</strong><span>Move from observed transactions to carefully sourced, falsifiable entity claims.</span></a></li><li><a href="learn.html#monitoring-and-market-context"><strong>Monitoring and market context</strong><span>Turn a watchlist into an auditable alert without treating movement as a trade.</span></a></li></ul>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Monitoring playbooks</h2>
+  <p class="sectionlede">Repeatable plans for signals that matter: what to watch, which tools and data to use, and the usual false alarms.</p>
+  <ul class="pbgrid"><li><a href="playbooks/exchange-inflows-and-outflows.html"><strong>Exchange inflows and outflows</strong><span>Is a large transfer to an exchange likely to affect the market?</span></a></li><li><a href="playbooks/token-unlocks-and-treasury-transfers.html"><strong>Token unlocks and treasury transfers</strong><span>Where are newly unlocked or treasury-controlled tokens going?</span></a></li><li><a href="playbooks/protocol-exploit-and-incident-triage.html"><strong>Protocol exploit and incident triage</strong><span>Is an abnormal transaction a real exploit, and where did value go?</span></a></li><li><a href="playbooks/bridge-and-cross-chain-flows.html"><strong>Bridge and cross-chain flows</strong><span>Did funds really move between chains, and who received them?</span></a></li><li><a href="playbooks/bitcoin-wallet-and-utxo-investigation.html"><strong>Bitcoin wallet and UTXO investigation</strong><span>What can a Bitcoin transaction tell us about a wallet or entity?</span></a></li><li><a href="playbooks/design-an-alert-that-analysts-can-trust.html"><strong>Design an alert that analysts can trust</strong><span>How do I turn noisy chain events into a useful, maintainable alert?</span></a></li></ul>
+</section>
+</main>
+<footer class="colophon">
+  <p>The Vigilance is an independent, open reference. Last reviewed December 2026. Entries link to the evidence consulted; they are not a guarantee of current availability, features or pricing. Nothing here is legal, compliance or investment advice.</p>
+  <p><a href="https://github.com/campion21/the-vigilance">Source &amp; data on GitHub</a> · <a href="https://github.com/campion21/the-vigilance/issues">Suggest a correction</a> · Content CC0</p>
+</footer>
+<script src="assets/utxo.js" defer></script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

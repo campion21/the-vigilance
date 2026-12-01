@@ -1,0 +1,56 @@
+{
+  "intro": "Attribution means drawing conclusions from incomplete evidence. A blockchain records exactly which addresses moved value, but not who controls them. Each link from an address to a cluster, or from a cluster to an entity, is an inference with a failure rate. This page explains the main inference rules, where they break, and how to communicate certainty honestly.",
+  "principles": [
+    {"title": "Separate observation from inference", "body": "Record what the chain shows (address A sent value to address B in transaction T), then record your inference separately (B is likely a deposit address for Service X). Readers and future you should always be able to tell which is which."},
+    {"title": "Every heuristic has a known failure mode", "body": "Common-input ownership breaks on CoinJoin and PayJoin. Gas-funding links break on faucets, exchanges and relayers. Name the trap you checked for, not just the heuristic you applied."},
+    {"title": "Seek independent corroboration", "body": "Two weak signals from different mechanisms, such as timing plus a reused deposit address, are worth more than three signals that share one assumption. Ask whether your evidence is truly independent."},
+    {"title": "Labels are claims, not facts", "body": "A vendor label is someone else's inference, often without its method shown. Prefer labels you can trace to a primary source: an exchange's proof-of-reserves list, a court filing, an OFAC notice, or an entity's own disclosure. Check vendor labels against each other."},
+    {"title": "Try to disprove your hypothesis", "body": "Before you publish, list what would prove you wrong and go look for it. If the wallet you think belongs to a fund also interacts with a retail-only dapp, that is worth explaining."},
+    {"title": "State confidence explicitly", "body": "Use a fixed scale (below) and the matching language. \"Linked to\" and \"controlled by\" mean different things; a market-moving alert should never blur them."},
+    {"title": "Speed and accuracy are both requirements", "body": "In monitoring, a fast alert with stated uncertainty beats a slow certain one, and a confident wrong alert is worse than either. Send early with the confidence level, then update as evidence arrives."}
+  ],
+  "workflow": [
+    {"title": "Frame the question", "body": "Write down what you need to know and why: \"Is this 40,000 ETH outflow a sale, an internal rebalance, or a custody change?\" The question decides how much certainty you need."},
+    {"title": "Observe the seed", "body": "Open the address or transaction in a native explorer ([[Etherscan]], [[mempool.space]], [[Solscan]]). Read the actual transfers, internal calls and logs, not just the summary line. For complex EVM transactions, use a debugger such as [[Phalcon Explorer]]."},
+    {"title": "Expand the neighbourhood", "body": "Go one or two hops in each direction. Note counterparties, funding sources, timing, amounts, and contracts touched. A graph tool ([[Breadcrumbs]], [[MetaSleuth]], [[Arkham Intelligence]]) keeps this organised."},
+    {"title": "Apply heuristics and gather labels", "body": "Cluster with the heuristics below, then check labels from several sources: an explorer tag, an entity platform, an open dataset, a proof-of-reserves list. Record where each label came from."},
+    {"title": "Corroborate off-chain", "body": "Look for the entity's own statements, filings, governance posts, ENS or social links, and news coverage that matches the timing. Primary documents beat aggregator claims."},
+    {"title": "Grade and stress-test", "body": "Assign a confidence level. List the specific false positives you ruled out and the ones you could not. If you cannot rule out a common alternative explanation, lower your confidence."},
+    {"title": "Report and monitor", "body": "Write it up with the template below. If the entity matters, add its addresses to a watchlist so the next move becomes an alert instead of a new investigation."}
+  ],
+  "confidence_intro": "A shared scale makes alerts comparable and keeps inferred links from being reported as facts. Choose the highest level your weakest critical link supports.",
+  "confidence": [
+    {"level": "Directly supported", "meaning": "A reliable primary source supports the specific attribution and time period; describe the source rather than implying infallible proof.", "example": "The entity publicly identifies the address, or a relevant official filing names it. A signature proves control of a key at signing, not a legal identity on its own.", "language": "\"identified by the entity as\", \"listed by the authority as\""},
+    {"level": "Probable", "meaning": "Several independent strong signals agree and you ruled out the common alternatives.", "example": "Repeated deposits into a known exchange deposit cluster plus matching timing with a public announcement.", "language": "\"very likely\", \"we assess with high confidence\""},
+    {"level": "Possible", "meaning": "One strong signal or several weak ones; plausible alternatives remain.", "example": "Funded by the same gas source as a known wallet; behavioural similarity; a single vendor label.", "language": "\"may be linked to\", \"consistent with\""},
+    {"level": "Speculative", "meaning": "A lead worth investigating, not a finding.", "example": "Timing coincidence, round-number amounts, unverified social-media claims.", "language": "\"unconfirmed\", \"lead only\"; do not alert as fact"}
+  ],
+  "heuristics_intro": "These are the main rules practitioners and researchers use to link addresses. Each one shows how strong the signal usually is, the conditions that cause false positives, and the tools that help apply it. Strength ratings are general guidance; the context of a specific case can raise or lower them.",
+  "writeup_intro": "Use this structure for any attribution note or alert. The section on what the evidence does not show matters most; it is what makes a finding credible.",
+  "writeup_template": [
+    "TITLE: one line, with confidence level, e.g. [PROBABLE] Exchange X cold wallet moves 25k ETH to hot wallet",
+    "",
+    "BOTTOM LINE (2 sentences)",
+    "  What happened, who is likely behind it, and why it matters.",
+    "",
+    "OBSERVED (facts on-chain, with links)",
+    "  - tx hashes / addresses / block heights / amounts / timestamps (UTC)",
+    "",
+    "ATTRIBUTION (inference, each link graded)",
+    "  - Address A -> Entity X   [Directly supported]  source: current, attributable entity disclosure (link)",
+    "  - Address B -> cluster A  [Probable]   heuristic: deposit-address reuse; 14 sweeps since 2024",
+    "",
+    "ALTERNATIVES CONSIDERED",
+    "  - Internal rebalance? ... ruled out because ...",
+    "  - OTC / custody migration? ... cannot rule out because ...",
+    "",
+    "WHAT THIS DOES NOT SHOW",
+    "  - e.g. that the funds were sold; only that they reached an exchange-controlled address",
+    "",
+    "WHAT WOULD CHANGE THE CALL",
+    "  - e.g. funds returning to cold storage within 24h; an official statement",
+    "",
+    "NEXT / MONITORING",
+    "  - addresses added to watchlist, thresholds set, follow-up time"
+  ]
+}
