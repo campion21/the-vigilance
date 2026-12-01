@@ -355,15 +355,34 @@ def build_tools_index(site):
     for c in cat_order:
         cat = site.categories[c]
         rows = "\n".join(build_tool_card(site, t, pre) for t in sorted(groups[c], key=lambda t: t["name"].lower()))
-        sections.append(f"""<section class="toolgroup" id="cat-{c}" data-group="{c}">
-  <header><h2>{esc(cat['label'])}</h2><p>{esc(cat['blurb'])}</p></header>
-  {rows}
-</section>""")
+        sections.append(f"""<details class="toolgroup-details" id="cat-{c}" data-group="{c}">
+  <summary class="toolgroup-header">
+    <div class="tgh-text">
+      <h2>{esc(cat['label'])}</h2>
+      <p>{esc(cat['blurb'])}</p>
+    </div>
+    <span class="tgh-count">{len(groups[c])} tools</span>
+  </summary>
+  <div class="toolgroup-content">
+    {rows}
+  </div>
+</details>""")
     body = f"""<div class="pagehead">
   <p class="eyebrow">Directory · {len(site.tools)} tools</p>
   <h1>Tools</h1>
-  <p class="lede">A practical catalogue of explorers, tracing systems, datasets and monitoring infrastructure. Each entry describes real uses, limitations, cost model and the primary evidence consulted. Filter by workflow stage, chain or access model; check the provider for current features and pricing.</p>
+  <p class="lede">A practical catalogue of explorers, tracing systems, datasets and monitoring infrastructure. Filter by workflow stage, chain or access model; check the provider for current features and pricing.</p>
 </div>
+
+<section class="task-landing">
+  <h2>Common tasks</h2>
+  <div class="task-grid">
+    <a href="#stage=observe" class="task-card"><strong>Observe</strong><span>Look up an address or transaction</span></a>
+    <a href="#stage=trace" class="task-card"><strong>Trace</strong><span>Follow value hop-by-hop</span></a>
+    <a href="#stage=attribute" class="task-card"><strong>Attribute</strong><span>Connect addresses to entities</span></a>
+    <a href="#stage=monitor" class="task-card"><strong>Monitor</strong><span>Watch addresses in real time</span></a>
+  </div>
+</section>
+
 <form class="filters" role="search" onsubmit="return false">
   <label>Search <input type="search" id="q" placeholder="e.g. bridge, Solana, labels" autocomplete="off"></label>
   <label>Stage <select id="f-stage"><option value="">All stages</option>{stage_opts}</select></label>
@@ -374,7 +393,6 @@ def build_tools_index(site):
   <output id="count" aria-live="polite">{len(site.tools)} tools</output>
 </form>
 <noscript><p class="notice">Filtering needs JavaScript. Every tool and category remains listed below without it.</p></noscript>
-<nav class="jump" aria-label="Tool types">{''.join(f'<a href="#cat-{c}">{esc(site.categories[c]["label"])}</a>' for c in cat_order)}</nav>
 <div id="toolgroups">
 {''.join(sections)}
 </div>
@@ -657,11 +675,32 @@ def build_library(site):
             f"""<li id="{s['slug']}"><h3>{ext(s['url'], s['name'])}{' <span class="year">' + esc(s['year']) + '</span>' if s.get('year') else ''}</h3>
 <p>{esc(s.get('best_for', ''))}</p>{'<p class="muted"><span class="label">Why trust it</span> ' + esc(s['why_trust']) + '</p>' if s.get('why_trust') else ''}</li>"""
             for s in sorted(items, key=lambda s: (str(s.get("year", "")), s["name"])) )
-        secs.append(f'<section id="src-{cid}"><h2>{esc(label)}</h2><ul class="sources">{lis}</ul></section>')
+        secs.append(f"""<details class="srcgroup-details" id="src-{cid}">
+  <summary class="srcgroup-header"><h2>{esc(label)}</h2><span class="tgh-count">{len(items)} sources</span></summary>
+  <ul class="sources">{lis}</ul>
+</details>""")
     body = f"""<div class="pagehead"><p class="eyebrow">Library · {len(site.sources)} sources</p><h1>Library</h1>
-<p class="lede">Primary documents where available: technical specifications, official data, public disclosures and incident records. Secondary research and reporting are identified as such; none of these links makes an address label infallible.</p></div>
-<nav class="jump">{''.join(f'<a href="#src-{c}">{esc(l)}</a>' for c, l in SRC_CATS if groups.get(c))}</nav>
-{''.join(secs)}"""
+<p class="lede">Primary documents where available: technical specifications, official data, public disclosures and incident records. Secondary research and reporting are identified as such.</p></div>
+
+<section class="task-landing">
+  <h2>Quick access</h2>
+  <div class="task-grid">
+    <a href="#src-incident-db" class="task-card"><strong>Incident DBs</strong><span>Hacks, exploits and losses</span></a>
+    <a href="#src-researcher-feed" class="task-card"><strong>Investigators</strong><span>Feeds and publications</span></a>
+    <a href="#src-public-dataset" class="task-card"><strong>Datasets</strong><span>Open-source label packs</span></a>
+    <a href="#src-reference" class="task-card"><strong>Reference</strong><span>Standards and methodologies</span></a>
+  </div>
+</section>
+
+<form class="filters library-filters" role="search" onsubmit="return false">
+  <label>Search library <input type="search" id="sq" placeholder="e.g. ENS, bridge, report" autocomplete="off"></label>
+  <output id="scount" aria-live="polite">{len(site.sources)} sources</output>
+</form>
+
+<div id="srcgroups">
+{''.join(secs)}
+</div>
+<p class="empty" id="sempty" role="status" hidden>No sources match that search. Clear the search or try another term.</p>"""
     return page("Library", body, active="library.html")
 
 

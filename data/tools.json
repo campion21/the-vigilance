@@ -172,7 +172,7 @@
   {
     "name": "Forta",
     "category": "threat-detection",
-    "url": "https://www.forta.network/",
+    "url": "https://forta.network/",
     "evidence_url": "https://docs.forta.network/en/latest/getting-started/",
     "best_for": "Consume or build real-time detection-bot alerts for exploits, scams, anomalies and protocol-specific on-chain conditions.",
     "chains": ["Ethereum", "Polygon", "BNB Chain", "Base"],

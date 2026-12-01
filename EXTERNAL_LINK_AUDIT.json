@@ -1,0 +1,647 @@
+{
+  "summary": {
+    "total_links": 101,
+    "pages_scanned": 50,
+    "ok": 97,
+    "dead": 0,
+    "blocked": 3,
+    "unresolved": 1
+  },
+  "dead": {},
+  "blocked": {
+    "https://solana.com/docs/core/accounts": {
+      "status": 429,
+      "method": "HTTP_ERROR",
+      "classification": "blocked",
+      "final_url": null
+    },
+    "https://tenderly.co/": {
+      "status": 429,
+      "method": "HTTP_ERROR",
+      "classification": "blocked",
+      "final_url": null
+    },
+    "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-rba-virtual-assets-2021.html": {
+      "status": 403,
+      "method": "HTTP_ERROR",
+      "classification": "blocked",
+      "final_url": null
+    }
+  },
+  "unresolved": {
+    "https://research.mempool.space/utxo-set-report/": {
+      "status": "<urlopen error [Errno 101] Network is unreachable>",
+      "method": "EXCEPTION",
+      "classification": "unresolved",
+      "final_url": null
+    }
+  },
+  "all": {
+    "https://archive.org/donate/cryptocurrency": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://arkm.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://arkm.com/api/docs": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://bitcoin.org/bitcoin.pdf": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://bitcoincore.org/en/doc/26.0.0/rpc/blockchain/dumptxoutset/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://bitquery.io/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://bitview.space/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://bitview.space/api/utxo-set": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://bitview.space/openapi.json": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://bitview.space/privacy/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://bitview.space/terms/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://blocksec.com/phalcon/blockchain-explorer": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://blockstream.info/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://creativecommons.org/licenses/by/4.0/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://defillama.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://defillama.com/docs/api": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://api-docs.defillama.com/"
+    },
+    "https://developer.bitcoin.org/devguide/transactions.html": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.allium.so/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.bitquery.io/docs/blockchain/supported-chains/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.blocksec.com/phalcon/phalcon-explorer": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.dune.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.ens.domains/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.etherscan.io/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://docs.etherscan.io/introduction"
+    },
+    "https://docs.flashbots.net/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.forta.network/en/latest/getting-started/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.goldsky.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://docs.goldsky.com/introduction"
+    },
+    "https://docs.llama.fi/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.metasleuth.io/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.moralis.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.openzeppelin.com/monitor/1.3.x/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://docs.openzeppelin.com/monitor/1.3.x"
+    },
+    "https://docs.solscan.io/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.sqd.dev/en/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://docs.sqd.dev/en/home"
+    },
+    "https://docs.tenderly.co/what-you-get": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.trmlabs.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.trmlabs.com/guides/chainabuse/welcome-to-chainabuse-api": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://docs.wormhole.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://wormhole.com/docs/"
+    },
+    "https://dune.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://dune.com/home"
+    },
+    "https://ethereum.org/en/developers/docs/transactions/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://ethereum.org/developers/docs/transactions/"
+    },
+    "https://etherscan.io/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://forta.network/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://explorer.forta.network/"
+    },
+    "https://github.com/Blockstream/esplora": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/OpenZeppelin/openzeppelin-monitor": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/bitcoin/bips/blob/master/bip-0078.mediawiki": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/bitcoinbook/bitcoinbook": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/bitfinexcom/pub/blob/main/wallets.txt": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/campion21/the-vigilance": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/campion21/the-vigilance/issues": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/graphsense/graphsense-lib": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/graphsense/graphsense-tagpacks": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/graphsense/graphsense-tagpacks/blob/507756d2a8ad0a60d148ee2fe56bf559a747f250/LICENSE": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/graphsense/graphsense-tagpacks/blob/507756d2a8ad0a60d148ee2fe56bf559a747f250/packs/demo.yaml": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/graphsense/graphsense-tagpacks/blob/507756d2a8ad0a60d148ee2fe56bf559a747f250/packs/exchange-wallets-bitfinexcom.yaml": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/graphsense/graphsense-tagpacks/blob/507756d2a8ad0a60d148ee2fe56bf559a747f250/packs/exchange-wallets-kucoin.yaml": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/graphsense/graphsense-tagpacks/wiki/GraphSense-TagPacks": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/mempool/mempool": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/ponder-sh/ponder": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/security-alliance/seal-911": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/takenobu-hs/ethereum-evm-illustrated": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://github.com/wevm/viem": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://goldrush.dev/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://goldrush.dev/docs/unified-api/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://goldrush.dev/docs/goldrush-foundational-api/overview/"
+    },
+    "https://goldsky.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://graphsense.org/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://hacked.slowmist.io/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://l2beat.com/scaling/summary": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://ethbeat.org/layer2s/summary"
+    },
+    "https://landing.breadcrumbs.app/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://mempool.space/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://mempool.space/api/blocks/tip/height": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://mempool.space/docs/api/rest": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://mempool.space/privacy-policy": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://mempool.space/terms-of-service": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://metasleuth.io/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://moralis.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://ofac.treasury.gov/sanctions-list-service": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://ofac.treasury.gov/specially-designated-nationals-list-data-formats-data-schemas": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://sanctionslist.ofac.treas.gov/Home/SdnList"
+    },
+    "https://ponder.sh/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://research.mempool.space/utxo-set-report/": {
+      "status": "<urlopen error [Errno 101] Network is unreachable>",
+      "method": "EXCEPTION",
+      "classification": "unresolved",
+      "final_url": null
+    },
+    "https://sanctionssearch.ofac.treas.gov/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://securityalliance.org/our-work/seal-911": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://solana.com/docs/core/accounts": {
+      "status": 429,
+      "method": "HTTP_ERROR",
+      "classification": "blocked",
+      "final_url": null
+    },
+    "https://solscan.io/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://sqd.dev/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://tenderly.co/": {
+      "status": 429,
+      "method": "HTTP_ERROR",
+      "classification": "blocked",
+      "final_url": null
+    },
+    "https://viem.sh/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://wormhole.com/docs/products/messaging/guides/wormholescan-api/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://wormholescan.io/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.4byte.directory/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.alchemy.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.alchemy.com/docs": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.allium.so/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.breadcrumbs.app/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.chainabuse.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://chainabuse.com/"
+    },
+    "https://www.chainalysis.com/product/reactor/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-rba-virtual-assets-2021.html": {
+      "status": 403,
+      "method": "HTTP_ERROR",
+      "classification": "blocked",
+      "final_url": null
+    },
+    "https://www.kucoin.com/blog/transparency-and-trust-a-detailed-list-of-kucoin-s-wallets": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://www.kucoin.com/blog/transparency-and-trust-a-detailed-list-of-kucoin-s-wallets?lang=en_US&"
+    },
+    "https://www.quicknode.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.quicknode.com/docs": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": "https://www.quicknode.com/docs/welcome"
+    },
+    "https://www.scorechain.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.scorechain.com/products/flux-analysis": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.trmlabs.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    },
+    "https://www.web3isgoinggreat.com/": {
+      "status": 200,
+      "method": "HEAD",
+      "classification": "ok",
+      "final_url": null
+    }
+  }
+}

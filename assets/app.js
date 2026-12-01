@@ -15,19 +15,21 @@
       stage: byId("f-stage"), cat: byId("f-cat"), chain: byId("f-chain"), cost: byId("f-cost")
     };
     var rows = Array.prototype.slice.call(document.querySelectorAll(".toolrow"));
-    var groups = Array.prototype.slice.call(document.querySelectorAll(".toolgroup"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".toolgroup-details"));
     var count = byId("count");
     var empty = byId("empty");
     var form = document.querySelector(".filters");
 
     function readHash() {
       var h = location.hash.replace(/^#/, "");
+      q.value = "";
+      Object.keys(sel).forEach(function (k) { if (sel[k]) sel[k].value = ""; });
       if (!h || h.indexOf("=") === -1) return;
       h.split("&").forEach(function (kv) {
         var pair = kv.split("=");
         var value;
         try { value = decodeURIComponent(pair[1] || ""); }
-        catch (error) { setText(count, "Ignored a malformed filter link."); return; }
+        catch (error) { return; }
         if (pair[0] === "q") q.value = value;
         else if (sel[pair[0]]) sel[pair[0]].value = value;
       });
@@ -57,7 +59,11 @@
         if (ok) n++;
       });
       groups.forEach(function (g) {
-        g.hidden = !g.querySelector(".toolrow:not([hidden])");
+        var visible = g.querySelector(".toolrow:not([hidden])");
+        g.hidden = !visible;
+        if (visible && (terms.length > 0 || sel.stage.value || sel.cat.value || sel.chain.value || sel.cost.value)) {
+          g.open = true;
+        }
       });
       setText(count, n + (n === 1 ? " tool" : " tools"));
       empty.hidden = n !== 0;
@@ -81,6 +87,44 @@
       var t = gq.value.toLowerCase();
       items.forEach(function (d) { d.hidden = Boolean(t) && d.textContent.toLowerCase().indexOf(t) === -1; });
     });
+  }
+
+  function checkDeep() {
+    var h = location.hash.replace(/^#/, "");
+    if (!h) return;
+    var target = byId(h);
+    if (target && target.tagName === "DETAILS") target.open = true;
+    else if (target) {
+      var g = target.closest("details");
+      if (g) g.open = true;
+    }
+  }
+  window.addEventListener("hashchange", checkDeep);
+  checkDeep();
+
+  var sq = byId("sq");
+  if (sq) {
+    var slis = Array.prototype.slice.call(document.querySelectorAll(".sources li"));
+    var sgroups = Array.prototype.slice.call(document.querySelectorAll(".srcgroup-details"));
+    var scount = byId("scount");
+    var sempty = byId("sempty");
+    function sapply() {
+      var t = sq.value.toLowerCase().trim();
+      var n = 0;
+      slis.forEach(function (li) {
+        var ok = !t || li.textContent.toLowerCase().indexOf(t) !== -1;
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+      sgroups.forEach(function (g) {
+        var visible = g.querySelector(".sources li:not([hidden])");
+        g.hidden = !visible;
+        if (visible && t) g.open = true;
+      });
+      if (scount) setText(scount, n + (n === 1 ? " source" : " sources"));
+      if (sempty) sempty.hidden = n !== 0;
+    }
+    sq.addEventListener("input", sapply);
   }
 
   function readConfig(id) {

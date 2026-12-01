@@ -97,7 +97,7 @@
     "false_positives": ["Records expire, change owners, or can be set by someone other than the named party.", "A social profile assertion is not proof of key control or legal identity."],
     "tools": ["Etherscan", "Arkham Intelligence"],
     "sources": ["Ethereum name service documentation"],
-    "source_urls": ["https://docs.ens.docs.ethereum.org/"]
+    "source_urls": ["https://docs.ens.domains/"]
   },
   {
     "name": "Exact sanctions-list match",
